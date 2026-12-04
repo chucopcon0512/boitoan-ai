@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d091e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="application-name" content="Astral Oracle AI" />
+  <title>Astral Oracle AI - Tarot, Xem Chỉ Tay, Hoàng Đạo & Thần Số Học</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+            mystic: ['Cinzel', 'Playfair Display', 'serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cosmic: {
+              950: '#06040e',
+              900: '#0d091e',
+              800: '#161032',
+              700: '#23194c',
+            },
+            gold: {
+              300: '#fce588',
+              400: '#f5d061',
+              500: '#d4af37',
+              600: '#aa8822',
+            }
+          },
+          animation: {
+            'twinkle': 'twinkle 3.5s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.25s ease-out forwards',
+          },
+          keyframes: {
+            twinkle: {
+              '0%, 100%': { opacity: 0.2 },
+              '50%': { opacity: 0.85 },
+            },
+            fadeIn: {
+              '0%': { opacity: 0, transform: 'translateY(6px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #06040e;
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(88, 28, 135, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #0d091e 0%, #06040e 100%);
+      color: #f3f0ff;
+      overflow: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(13, 9, 30, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.65); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Glassmorphism */
+    .glass-panel {
+      background: rgba(22, 16, 50, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .glass-card-msg {
+      background: rgba(25, 19, 55, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Lật bài 3D & Hiệu ứng Xào Bài / Rút Bài */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    .tarot-card-back {
+      background: linear-gradient(145deg, #1e1344 0%, #090518 100%);
+      background-image: 
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.26) 0%, transparent 65%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 2px, transparent 2px, transparent 8px),
+        repeating-linear-gradient(-45deg, rgba(168, 85, 247, 0.06) 0px, rgba(168, 85, 247, 0.06) 2px, transparent 2px, transparent 8px);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.25);
+    }
+
+    @keyframes shuffleRiffle {
+      0% { transform: translateX(0) rotate(0deg) scale(1); }
+      25% { transform: translateX(var(--shuf-x, 18px)) rotate(var(--shuf-r, 8deg)) scale(0.95); }
+      60% { transform: translateX(calc(var(--shuf-x, 18px) * -0.7)) rotate(calc(var(--shuf-r, 8deg) * -0.8)) scale(1.03); }
+      100% { transform: translateX(0) rotate(0deg) scale(1); }
+    }
+    .animate-shuffle {
+      animation: shuffleRiffle 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes cardDrawnAura {
+      0% { transform: scale(1) translateY(0); box-shadow: 0 0 0 rgba(245, 208, 97, 0); }
+      45% { transform: scale(1.1) translateY(-10px); box-shadow: 0 0 28px rgba(245, 208, 97, 0.85); }
+      100% { transform: scale(0.94) translateY(0); opacity: 0.42; }
+    }
+    .deck-card-drawn {
+      animation: cardDrawnAura 0.6s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes slotRevealPop {
+      0% { opacity: 0; transform: translateY(24px) scale(0.72) rotateY(180deg); }
+      60% { opacity: 1; transform: translateY(-6px) scale(1.04) rotateY(0deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+    .animate-slot-reveal {
+      animation: slotRevealPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+    }
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fffbeb 0%, #f5d061 60%, transparent 100%);
+      animation: sparkleFloat 0.75s ease-out forwards;
+    }
+
+    /* Hiệu ứng Lắc Ống Thẻ Xin Săm & Thẻ Rơi */
+    @keyframes shakeCanister {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      15% { transform: rotate(-16deg) translateY(-10px); }
+      35% { transform: rotate(18deg) translateY(-14px); }
+      55% { transform: rotate(-14deg) translateY(-8px); }
+      75% { transform: rotate(15deg) translateY(-12px); }
+      90% { transform: rotate(-7deg) translateY(-4px); }
+    }
+    .animate-shake-canister {
+      animation: shakeCanister 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes stickEjectDrop {
+      0% { opacity: 0; transform: translateY(-70px) rotate(-25deg) scale(0.75); }
+      55% { opacity: 1; transform: translateY(14px) rotate(12deg) scale(1.06); }
+      78% { transform: translateY(-6px) rotate(-5deg) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    .animate-stick-drop {
+      animation: stickEjectDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Định dạng Markdown AI */
+    .markdown-body p { margin-bottom: 0.65rem; line-height: 1.65; }
+    .markdown-body p:last-child { margin-bottom: 0; }
+    .markdown-body strong { color: #f5d061; font-weight: 600; }
+    .markdown-body em { color: #d8b4fe; }
+    .markdown-body ul, .markdown-body ol { margin-left: 1.25rem; margin-bottom: 0.75rem; }
+    .markdown-body ul { list-style-type: disc; }
+    .markdown-body ol { list-style-type: decimal; }
+    .markdown-body li { margin-bottom: 0.35rem; line-height: 1.6; }
+    .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      font-family: 'Cinzel', serif;
+      color: #fce588;
+      font-weight: 700;
+      margin-top: 0.9rem;
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+    }
+    .markdown-body blockquote {
+      border-left: 3px solid #d4af37;
+      padding: 0.45rem 0.85rem;
+      margin: 0.75rem 0;
+      color: #e9d5ff;
+      font-style: italic;
+      background: rgba(212, 175, 55, 0.07);
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    /* Hiệu ứng AI đang gõ */
+    .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="h-[100dvh] flex flex-col justify-between antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- Nền sao lấp lánh -->
+  <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- ==================== HEADER & THANH CHUYỂN CHẾ ĐỘ ==================== -->
+  <header class="relative z-20 glass-panel border-b border-gold-500/25 shrink-0">
+    <!-- Hàng 1: Thương hiệu & Cài đặt API Key -->
+    <div class="px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-purple-900 via-cosmic-800 to-amber-900/70 border border-gold-400/65 flex items-center justify-center shadow-[0_0_16px_rgba(212,175,55,0.3)] shrink-0">
+          <span class="text-lg sm:text-xl">🔮</span>
+        </div>
+        <div class="truncate">
+          <h1 class="font-mystic text-sm sm:text-lg font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-200 truncate">
+            ASTRAL ORACLE AI
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-purple-200/80">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="statusText" class="truncate">Chế độ Dùng thử (Demo)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="shareWebApp()" title="Chia sẻ link trang web" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-cosmic-800/95 hover:bg-cosmic-700 border border-purple-400/40 text-purple-200 text-xs font-medium transition-all active:scale-95">
+          <span>🔗</span>
+          <span class="hidden md:inline">Chia sẻ</span>
+        </button>
+
+        <button id="installAndroidBtn" onclick="triggerAndroidInstall()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-600/85 to-teal-700/85 hover:from-emerald-500 hover:to-teal-600 border border-emerald-400/60 text-white text-xs font-semibold transition-all active:scale-95 shadow-[0_0_12px_rgba(16,185,129,0.3)]">
+          <span>📲</span>
+          <span class="hidden sm:inline">Cài App Android</span>
+          <span class="sm:hidden">Cài App</span>
+        </button>
+
+        <button onclick="openApiModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-cosmic-800/95 hover:bg-cosmic-700 border border-gold-500/40 text-gold-200 text-xs font-medium transition-all active:scale-95">
+          <span>🔑</span>
+          <span class="hidden sm:inline">Cài đặt Gemini Key</span>
+          <span class="sm:hidden">API Key</span>
+        </button>
+
+        <button onclick="openClearModal()" title="Làm mới cuộc trò chuyện" class="p-1.5 sm:p-2 rounded-xl bg-cosmic-800/80 hover:bg-red-950/60 border border-purple-500/25 hover:border-red-400/40 text-purple-300 hover:text-red-300 transition-all active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hàng 2: 4 Tabs / Pills Chế Độ Huyền Học -->
+    <div class="px-3 sm:px-6 pb-2.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+      <button id="tab_tarot" onclick="switchMode('tarot')" class="mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border">
+        <span>🃏</span>
+        <span>Bói Bài Tarot</span>
+      </button>
+      <button id="tab_palmistry" onclick="switchMode('palmistry')" class="mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border">
+        <span>✋</span>
+        <span>Xem Chỉ Tay (Ảnh)</span>
+      </button>
+      <button id="tab_xinsam" onclick="switchMode('xinsam')" class="mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border">
+        <span>🎋</span>
+        <span>Thảy Thẻ Xin Săm</span>
+      </button>
+      <button id="tab_zodiac" onclick="switchMode('zodiac')" class="mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border">
+        <span>♈</span>
+        <span>12 Cung Hoàng Đạo</span>
+      </button>
+      <button id="tab_numerology" onclick="switchMode('numerology')" class="mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border">
+        <span>🔢</span>
+        <span>Bói Theo Ngày Sinh</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== KHUNG CHAT CHÍNH ==================== -->
+  <main id="chatContainer" class="relative z-10 flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-5 scroll-smooth">
+    <div class="max-w-3xl mx-auto space-y-5" id="messagesWrapper"></div>
+  </main>
+
+  <!-- ==================== FOOTER: CÔNG CỤ NHANH & Ô NHẬP LIỆU ==================== -->
+  <footer class="relative z-20 glass-panel border-t border-gold-500/20 px-3 sm:px-6 pt-2.5 pb-3 sm:pb-4 shrink-0">
+    <div class="max-w-3xl mx-auto space-y-2">
+      
+      <!-- Thanh gợi ý động theo từng chế độ đang chọn -->
+      <div id="dynamicQuickBar" class="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar"></div>
+
+      <!-- Khung xem trước ảnh bàn tay đính kèm nhanh ngay trên thanh chat (nếu có) -->
+      <div id="inlineImagePreviewBar" class="hidden items-center justify-between gap-3 px-3 py-2 rounded-2xl bg-purple-950/80 border border-gold-400/40">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="inlinePreviewThumb" src="" alt="Ảnh bàn tay" class="w-10 h-10 rounded-lg object-cover border border-gold-400/50 shrink-0" />
+          <div class="text-xs truncate">
+            <div class="font-semibold text-gold-300">✋ Ảnh bàn tay đã sẵn sàng</div>
+            <div id="inlinePreviewMeta" class="text-purple-200/75 truncate">Nhấn Gửi để AI phân tích chỉ tay</div>
+          </div>
+        </div>
+        <button type="button" onclick="clearInlineImage()" class="p-1.5 rounded-lg text-purple-300 hover:text-rose-300 hover:bg-white/10 text-xs">✕</button>
+      </div>
+
+      <!-- Form nhắn tin -->
+      <form id="chatForm" onsubmit="handleSendMessage(event)" class="flex items-end gap-2">
+        <!-- Nút mở công cụ của chế độ hiện tại -->
+        <button type="button" id="activeToolBtn" onclick="openCurrentModeTool()" title="Mở công cụ huyền học" class="p-3 rounded-2xl bg-gradient-to-br from-amber-500/25 to-purple-700/40 hover:from-amber-500/35 hover:to-purple-700/55 border border-gold-400/50 text-gold-300 transition-all shrink-0 active:scale-95 shadow-[0_0_12px_rgba(212,175,55,0.18)]">
+          <span id="activeToolIcon" class="text-lg leading-none block">🃏</span>
+        </button>
+
+        <!-- Nút đính kèm nhanh ảnh bàn tay -->
+        <button type="button" onclick="document.getElementById('quickPalmFileInput').click()" title="Gửi nhanh ảnh bàn tay để xem chỉ tay" class="p-3 rounded-2xl bg-cosmic-800 hover:bg-cosmic-700 border border-gold-500/35 text-gold-400 transition-all shrink-0 active:scale-95">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+        </button>
+        <input type="file" id="quickPalmFileInput" accept="image/*" class="hidden" onchange="handleQuickFileSelect(event)" />
+
+        <div class="relative flex-1">
+          <textarea 
+            id="userInput" 
+            rows="1" 
+            placeholder="Nhập câu hỏi gửi đến vũ trụ hoặc trò chuyện tiếp với AI..." 
+            class="w-full bg-cosmic-950/90 border border-gold-500/35 focus:border-gold-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-purple-300/45 focus:outline-none focus:ring-2 focus:ring-gold-500/20 resize-none max-h-32 leading-relaxed"
+            onkeydown="handleTextareaKeydown(event)"
+            oninput="autoResizeTextarea(this)"
+          ></textarea>
+        </div>
+
+        <button type="submit" id="sendBtn" class="p-3 rounded-2xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-cosmic-950 font-semibold shadow-[0_0_15px_rgba(212,175,55,0.35)] transition-all shrink-0 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 6: THẢY THẺ XIN SĂM 100 QUẺ TIÊN ĐOÁN NĂM SAU
+  ========================================================================= -->
+  <div id="xinSamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-2xl max-h-[93dvh] flex flex-col rounded-3xl border border-gold-400/55 shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Header -->
+      <div class="px-5 py-3.5 border-b border-gold-500/25 flex items-center justify-between shrink-0 bg-gradient-to-r from-red-950/80 via-cosmic-900/90 to-amber-950/70">
+        <div>
+          <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300 flex items-center gap-2">
+            <span>🎋</span> Thảy Thẻ Xin Săm Linh Ứng (100 Quẻ Năm Tới)
+          </h2>
+          <p class="text-[11px] sm:text-xs text-amber-200/80">Thành tâm khấn nguyện điều mong cầu năm sau, chạm liên tục vào ống thẻ để lắc cho đến khi quẻ săm rơi ra!</p>
+        </div>
+        <button onclick="closeModal('xinSamModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <!-- Nội dung chính -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Lời khấn / Điều mong cầu -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-cosmic-950/70 p-3 rounded-2xl border border-gold-500/25">
+          <div>
+            <label class="block text-[11px] font-medium text-gold-300 mb-1">Chủ đề cầu xin năm tới</label>
+            <select id="xinSamTopicSelect" class="w-full bg-cosmic-900 border border-gold-500/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+              <option value="Tổng quan vận trình năm tới">🏮 Tổng quan vận trình năm tới</option>
+              <option value="Công danh, Sự nghiệp & Thi cử">🎓 Công danh, Sự nghiệp & Thi cử</option>
+              <option value="Tài lộc, Kinh doanh & Tiền bạc">🪙 Tài lộc, Kinh doanh & Tiền bạc</option>
+              <option value="Tình duyên, Gia đạo & Nhân duyên">💞 Tình duyên, Gia đạo & Nhân duyên</option>
+              <option value="Sức khỏe & Bình an">🌿 Sức khỏe & Bình an</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-gold-300 mb-1">Lời khấn nguyện riêng (tùy chọn)</label>
+            <input type="text" id="xinSamWishInput" placeholder="VD: Xin cho năm sau công việc hanh thông, bình an..." class="w-full bg-cosmic-900 border border-gold-500/35 rounded-xl px-3 py-2 text-xs text-white placeholder-purple-300/45 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Sân khấu Ống Thẻ Xin Săm & Thẻ Rơi -->
+        <div class="relative rounded-3xl bg-gradient-to-b from-red-950/50 via-cosmic-950/90 to-amber-950/40 border border-gold-500/35 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[290px] overflow-hidden">
+          <!-- Vòng hào quang nền -->
+          <div class="absolute w-56 h-56 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+
+          <!-- Thanh tiến trình lực lắc -->
+          <div class="w-full max-w-xs mb-3 space-y-1 z-10">
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="shakeStatusText" class="text-gold-300 font-medium">👆 Chạm vào ống thẻ bên dưới để lắc xin săm</span>
+              <span id="shakeCounterBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-gold-400/40 text-gold-200 font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-cosmic-900 overflow-hidden border border-gold-500/30">
+              <div id="shakeProgressBar" class="h-full bg-gradient-to-r from-amber-500 via-gold-400 to-red-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Khu vực Ống Thẻ Tương Tác & Thẻ Rơi Ra -->
+          <div class="relative flex flex-col sm:flex-row items-center justify-center gap-6 z-10 my-1">
+            <!-- Ống thẻ tre sơn son thếp vàng (Click để lắc) -->
+            <button type="button" id="samCanisterBtn" onclick="shakeXinSamCanister(event)" class="group relative flex flex-col items-center cursor-pointer select-none focus:outline-none active:scale-95 transition-transform" title="Ấn liên tục để lắc ống thẻ xin săm">
+              <!-- Các đầu thẻ tre nhô lên trên miệng ống -->
+              <div class="flex items-end justify-center gap-1 -mb-3 px-3">
+                <span class="w-2.5 h-10 rounded-t-md bg-gradient-to-b from-red-600 via-amber-200 to-amber-500 border border-amber-700/60 -rotate-12 transform origin-bottom"></span>
+                <span class="w-2.5 h-12 rounded-t-md bg-gradient-to-b from-red-600 via-amber-100 to-amber-500 border border-amber-700/60 -rotate-6 transform origin-bottom"></span>
+                <span class="w-2.5 h-13 rounded-t-md bg-gradient-to-b from-red-600 via-amber-200 to-amber-500 border border-amber-700/60"></span>
+                <span class="w-2.5 h-12 rounded-t-md bg-gradient-to-b from-red-600 via-amber-100 to-amber-500 border border-amber-700/60 rotate-6 transform origin-bottom"></span>
+                <span class="w-2.5 h-10 rounded-t-md bg-gradient-to-b from-red-600 via-amber-200 to-amber-500 border border-amber-700/60 rotate-12 transform origin-bottom"></span>
+              </div>
+
+              <!-- Thân ống thẻ -->
+              <div class="relative w-28 h-40 sm:w-32 sm:h-44 rounded-b-3xl rounded-t-xl bg-gradient-to-r from-red-950 via-red-800 to-red-950 border-2 border-gold-400 shadow-[0_12px_30px_rgba(0,0,0,0.75),inset_0_0_18px_rgba(245,208,97,0.3)] flex flex-col items-center justify-between py-3 px-2 group-hover:shadow-[0_0_28px_rgba(245,208,97,0.55)] transition-shadow">
+                <div class="w-full h-2 border-y border-gold-400/70 bg-gold-500/20"></div>
+                <div class="w-12 h-20 rounded-xl border border-gold-400/80 bg-red-950/90 flex flex-col items-center justify-center shadow-inner">
+                  <span class="font-mystic text-gold-300 font-bold text-sm leading-tight">LINH</span>
+                  <span class="text-gold-400 text-xs">✦</span>
+                  <span class="font-mystic text-gold-300 font-bold text-sm leading-tight">SĂM</span>
+                </div>
+                <div class="w-full h-2 border-y border-gold-400/70 bg-gold-500/20"></div>
+              </div>
+
+              <span class="mt-2.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-200 text-xs font-semibold group-hover:bg-gold-500/30">
+                🎋 Ấn Liên Tục Để Lắc
+              </span>
+            </button>
+
+            <!-- Thẻ Săm Rơi Ra Tương Ứng Con Số (1 - 100) -->
+            <div id="droppedStickContainer" class="hidden flex-col items-center animate-stick-drop">
+              <div class="relative w-16 sm:w-20 h-48 sm:h-52 rounded-t-2xl rounded-b-xl bg-gradient-to-b from-red-700 via-amber-100 to-amber-300 border-2 border-gold-500 shadow-[0_0_32px_rgba(245,208,97,0.75)] flex flex-col items-center justify-between py-2.5 px-1.5 text-center">
+                <div class="w-full py-1 rounded-t-lg bg-red-800 text-gold-200 font-bold text-[10px] tracking-wider uppercase">
+                  QUẺ SỐ
+                </div>
+                <div id="droppedStickNumber" class="font-mystic text-2xl sm:text-3xl font-extrabold text-red-900 drop-shadow-sm">
+                  88
+                </div>
+                <div id="droppedStickRankTag" class="px-1.5 py-0.5 rounded bg-red-900/90 text-gold-300 text-[9px] font-bold leading-tight">
+                  THƯỢNG THƯỢNG
+                </div>
+                <div class="text-[9px] font-semibold text-red-950/80">100 LÁ SĂM</div>
+              </div>
+              <button type="button" onclick="resetXinSamCanister()" class="mt-2 text-[11px] text-amber-300 hover:text-gold-200 underline">
+                ↻ Xin lại quẻ khác
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung Hiển Thị Nội Dung Lá Săm (1 - 100) Khi Rút Trúng -->
+        <div id="xinSamResultCard" class="hidden rounded-2xl bg-gradient-to-br from-red-950/85 via-cosmic-900/95 to-amber-950/60 border-2 border-gold-400/70 p-4 sm:p-5 space-y-3 shadow-xl animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/25 pb-2.5">
+            <div>
+              <span id="samResultBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/25 text-gold-300 border border-gold-400/50 mb-1">
+                Quẻ Săm Số 88 • Thượng Thượng Săm
+              </span>
+              <h3 id="samResultTitle" class="font-mystic text-base sm:text-lg font-bold text-gold-200">
+                Rồng Gặp Mây Mưa — Vạn Sự Hanh Thông
+              </h3>
+            </div>
+            <div class="text-right text-[11px] text-amber-200/80">
+              Tiên đoán năm tới
+            </div>
+          </div>
+
+          <!-- Bài thơ săm 4 câu -->
+          <div id="samResultPoem" class="bg-cosmic-950/80 border-l-4 border-gold-400 rounded-r-xl p-3 text-xs sm:text-sm italic text-gold-100 leading-relaxed whitespace-pre-line font-serif"></div>
+
+          <!-- Lời giải ngắn gọn -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-cosmic-950/65 rounded-xl p-2.5 border border-gold-500/20">
+              <span class="font-bold text-gold-300 block mb-0.5">📜 Ý Nghĩa Quẻ Săm:</span>
+              <span id="samResultMeaning" class="text-purple-100/90 leading-relaxed"></span>
+            </div>
+            <div class="bg-cosmic-950/65 rounded-xl p-2.5 border border-gold-500/20">
+              <span class="font-bold text-emerald-300 block mb-0.5">🔮 Tiên Đoán Năm Tới:</span>
+              <span id="samResultNextYear" class="text-purple-100/90 leading-relaxed"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-5 py-3 border-t border-gold-500/25 bg-cosmic-900/85 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeModal('xinSamModal')" class="px-4 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-xs sm:text-sm">Đóng</button>
+        <button type="button" id="submitXinSamBtn" onclick="submitXinSamToChat()" disabled class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-gold-400 hover:brightness-110 disabled:opacity-40 text-cosmic-950 font-bold text-xs sm:text-sm shadow-lg transition-all">
+          ✨ Nhờ Thầy AI Giải Quẻ Săm Năm Tới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 7: XÁC NHẬN XÓA LỊCH SỬ
+  ========================================================================= -->
+  <div id="apiModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-md rounded-3xl border border-gold-400/50 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 border-b border-gold-500/25 flex items-center justify-between bg-cosmic-900/75">
+        <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300 flex items-center gap-2">
+          <span>🔑</span> Cài Đặt Google Gemini API
+        </h2>
+        <button onclick="closeModal('apiModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-purple-200/85 leading-relaxed">
+          Dán <strong>Gemini API Key</strong> của bạn để AI luận giải chuyên sâu và phân tích trực tiếp hình ảnh chỉ tay. Key được lưu an toàn ngay trên trình duyệt của bạn (<code class="text-gold-300">localStorage</code>).
+        </p>
+
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1.5">Google Gemini API Key</label>
+          <div class="relative flex items-center">
+            <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full bg-cosmic-950/90 border border-gold-500/40 focus:border-gold-400 rounded-xl pl-3.5 pr-10 py-2.5 text-sm text-white placeholder-purple-300/40 focus:outline-none" />
+            <button type="button" onclick="toggleKeyVisibility()" class="absolute right-2.5 text-purple-300 hover:text-gold-300 text-xs px-1.5 py-1">👁️</button>
+          </div>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="inline-block mt-1.5 text-[11px] text-gold-400 hover:text-gold-300 underline">
+            ↗ Lấy Gemini API Key miễn phí tại Google AI Studio
+          </a>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1.5">Phiên bản Model AI</label>
+          <select id="geminiModelSelect" class="w-full bg-cosmic-950/90 border border-gold-500/40 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+            <option value="gemini-2.5-flash">⚡ Gemini 2.5 Flash (Nhanh & Hỗ trợ ảnh chỉ tay)</option>
+            <option value="gemini-2.5-pro">🌟 Gemini 2.5 Pro (Luận giải sâu sắc chuyên nghiệp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-gold-500/25 bg-cosmic-900/75 flex items-center justify-between gap-2">
+        <button type="button" onclick="useDemoMode()" class="px-3.5 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-purple-400/30 text-purple-200 text-xs font-medium">
+          Dùng thử (Demo)
+        </button>
+        <button type="button" onclick="saveApiSettings()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-cosmic-950 font-bold text-xs sm:text-sm shadow-lg">
+          💾 Lưu Cấu Hình
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: BÀN TRẢI BÀI TAROT 78 LÁ (HIỆN LÁ BÀI ÚP, RÚT TAY & ARTWORK SVG)
+  ========================================================================= -->
+  <div id="tarotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-4xl max-h-[94dvh] flex flex-col rounded-3xl border border-gold-400/50 shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Header Modal -->
+      <div class="px-4 sm:px-6 py-3 border-b border-gold-500/25 flex items-center justify-between shrink-0 bg-cosmic-900/80">
+        <div>
+          <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300 flex items-center gap-2">
+            <span>🃏</span> Bàn Trải Bài Tarot Huyền Bí (78 Lá)
+          </h2>
+          <p class="text-[11px] sm:text-xs text-purple-200/80">Tập trung vào câu hỏi, xào bài và tự tay chạm chọn những lá bài thu hút năng lượng của bạn.</p>
+        </div>
+        <button onclick="closeModal('tarotModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <!-- Nội dung Bàn Trải Bài -->
+      <div class="p-3.5 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        
+        <!-- Bước 1: Chọn kiểu trải bài, chủ đề & câu hỏi -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 bg-cosmic-950/65 p-3 rounded-2xl border border-gold-500/20">
+          <div class="lg:col-span-5 flex gap-1.5 bg-cosmic-900/90 p-1 rounded-xl border border-gold-500/25">
+            <button type="button" id="spread1Btn" onclick="setSpreadCount(1)" class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-gold-500/30 to-purple-600/35 border border-gold-400/65 text-gold-300">
+              ✨ 1 Lá (Thông điệp nhanh)
+            </button>
+            <button type="button" id="spread3Btn" onclick="setSpreadCount(3)" class="flex-1 py-2 px-2 rounded-lg text-xs font-medium transition-all text-purple-300 hover:text-white">
+              🌙 3 Lá (Quá khứ - Hiện tại - Tương lai)
+            </button>
+          </div>
+
+          <div class="lg:col-span-3">
+            <select id="tarotTopicSelect" class="w-full h-full bg-cosmic-900/90 border border-gold-500/30 focus:border-gold-400 rounded-xl px-3 py-2 text-xs text-gold-200 focus:outline-none">
+              <option value="Tổng quan thông điệp">🔮 Chủ đề: Tổng quan</option>
+              <option value="Tình duyên & Mối quan hệ">💞 Chủ đề: Tình duyên</option>
+              <option value="Sự nghiệp & Học tập">💼 Chủ đề: Sự nghiệp</option>
+              <option value="Tài lộc & Tiền bạc">🪙 Chủ đề: Tài lộc</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-4">
+            <input type="text" id="tarotQuestionInput" placeholder="Nhập câu hỏi cụ thể (tùy chọn)..." class="w-full h-full bg-cosmic-900/90 border border-gold-500/30 focus:border-gold-400 rounded-xl px-3 py-2 text-xs text-white placeholder-purple-300/45 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Bước 2: Thanh điều khiển Xào bài & Rút ngẫu nhiên -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-purple-950/75 via-cosmic-900/80 to-amber-950/40 border border-gold-500/30 rounded-2xl px-3.5 py-2.5">
+          <div id="drawInstruction" class="text-xs sm:text-sm text-gold-200 font-medium">
+            Chạm chọn <strong class="text-gold-400">1 lá bài úp</strong> trên bàn bên dưới:
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="reshuffleDeck(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-gold-500/40 text-gold-300 text-xs font-medium transition-all active:scale-95">
+              <span>🔄</span> Xào Bài
+            </button>
+            <button type="button" id="autoDrawBtn" onclick="autoDrawRemainingCards()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-800/70 hover:bg-purple-700/80 border border-purple-400/40 text-purple-100 text-xs font-medium transition-all active:scale-95">
+              <span>⚡</span> Rút ngẫu nhiên hộ tôi
+            </button>
+          </div>
+        </div>
+
+        <!-- Bước 3: Dãy 18 Lá Bài Úp Xếp 2 Hàng Trực Quan Trên Bàn -->
+        <div class="relative rounded-2xl bg-gradient-to-b from-cosmic-950/85 to-purple-950/35 border border-gold-500/20 p-3 sm:p-4">
+          <div class="text-[11px] text-center text-purple-300/70 mb-2.5">✦ Bộ bài 78 lá đã tráo ngẫu nhiên (xuôi & ngược) • Chạm trực tiếp vào lá bài để rút ✦</div>
+          <div id="deckGrid" class="grid grid-cols-6 sm:grid-cols-9 gap-2 sm:gap-2.5 justify-items-center"></div>
+        </div>
+
+        <!-- Bước 4: Khu Vực Đặt Các Lá Bài Đã Rút & Lật Mở Hình Minh Họa Nghệ Thuật -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-xs sm:text-sm text-gold-300 tracking-wider">✦ TRẢI BÀI CỦA BẠN (BẤM VÀO LÁ BÀI ĐỂ PHÓNG TO) ✦</h3>
+            <span id="drawnProgressBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-300">0 / 1 lá</span>
+          </div>
+          <div id="spreadSlotsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-4 sm:px-6 py-3 border-t border-gold-500/25 bg-cosmic-900/85 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeModal('tarotModal')" class="px-4 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-xs sm:text-sm">Đóng</button>
+        <button type="button" id="confirmDrawBtn" onclick="submitDrawnCardsToChat()" disabled class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 disabled:opacity-40 text-cosmic-950 font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(212,175,55,0.35)] transition-all">
+          ✨ Gửi Bài Cho Thầy AI Luận Giải
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL PHÓNG TO XEM CHI TIẾT LÁ BÀI TAROT (CARD INSPECTOR)
+  ========================================================================= -->
+  <div id="cardInspectModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md" onclick="if(event.target===this) closeModal('cardInspectModal')">
+    <div class="glass-panel w-full max-w-sm rounded-3xl p-5 border border-gold-400/55 shadow-2xl space-y-4 animate-fade-in text-center">
+      <div class="flex items-center justify-between">
+        <span id="inspectPositionBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/40">Thông Điệp Chính</span>
+        <button onclick="closeModal('cardInspectModal')" class="p-1.5 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+      
+      <div id="inspectCardArtwork" class="w-48 h-72 mx-auto shadow-[0_0_35px_rgba(212,175,55,0.35)] rounded-2xl overflow-hidden"></div>
+      
+      <div class="space-y-1.5 text-left bg-cosmic-950/80 p-3.5 rounded-2xl border border-gold-500/25">
+        <div class="flex items-center justify-between">
+          <h3 id="inspectCardTitle" class="font-mystic text-base font-bold text-gold-300">The Sun</h3>
+          <span id="inspectCardOrientation" class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">↑ Xuôi</span>
+        </div>
+        <p id="inspectCardArcana" class="text-[11px] text-purple-300/75">Ẩn Chính (Major Arcana)</p>
+        <p id="inspectCardMeaning" class="text-xs text-purple-100 leading-relaxed pt-1 border-t border-purple-500/20"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: XEM CHỈ TAY QUA ẢNH (AI PALMISTRY VISION)
+  ========================================================================= -->
+  <div id="palmistryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-xl max-h-[92dvh] flex flex-col rounded-3xl border border-gold-400/45 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 border-b border-gold-500/25 flex items-center justify-between shrink-0 bg-cosmic-900/70">
+        <div>
+          <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300">✋ Xem Chỉ Tay Qua Ảnh (AI Vision)</h2>
+          <p class="text-xs text-purple-200/75">Tải ảnh lòng bàn tay rõ nét để AI phân tích đường Sinh Đạo, Trí Đạo, Tâm Đạo & Sự Nghiệp.</p>
+        </div>
+        <button onclick="closeModal('palmistryModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Khu vực Kéo thả / Chọn ảnh / Chụp camera -->
+        <div id="palmDropZone" onclick="document.getElementById('palmModalFileInput').click()" class="relative border-2 border-dashed border-gold-400/45 hover:border-gold-400 rounded-2xl p-5 text-center cursor-pointer bg-cosmic-950/60 hover:bg-cosmic-900/70 transition-all">
+          <input type="file" id="palmModalFileInput" accept="image/*" class="hidden" onchange="handlePalmModalFile(event)" />
+          
+          <div id="palmUploadPlaceholder" class="space-y-2 py-3">
+            <div class="w-12 h-12 rounded-full bg-gold-500/15 border border-gold-400/40 flex items-center justify-center mx-auto text-2xl">🖐️</div>
+            <div class="text-sm font-semibold text-gold-200">Chạm để tải ảnh hoặc kéo thả ảnh bàn tay vào đây</div>
+            <div class="text-xs text-purple-300/75">Mẹo: Chụp nơi đủ sáng, mở thẳng lòng bàn tay để thấy rõ các đường chỉ</div>
+          </div>
+
+          <div id="palmPreviewBox" class="hidden space-y-2">
+            <img id="palmModalPreviewImg" src="" alt="Xem trước bàn tay" class="max-h-56 mx-auto rounded-xl border border-gold-400/50 shadow-lg object-contain" />
+            <div class="text-xs text-gold-300 underline">Chạm để đổi ảnh khác</div>
+          </div>
+        </div>
+
+        <!-- Nút mở Camera trực tiếp trên điện thoại -->
+        <div class="flex justify-center">
+          <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-900/60 hover:bg-purple-800/70 border border-gold-500/35 text-xs text-gold-200 transition-all">
+            <span>📸</span> Chụp ảnh trực tiếp bằng Camera
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePalmModalFile(event)" />
+          </label>
+        </div>
+
+        <!-- Tùy chọn Tay Trái/Phải & Giới tính (Nam tả Nữ hữu) -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gold-300 mb-1">Bàn tay trong ảnh</label>
+            <select id="palmHandSide" class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="Tay Trái">✋ Tay Trái</option>
+              <option value="Tay Phải">🤚 Tay Phải</option>
+              <option value="Cả hai tay">🙌 Cả hai bàn tay</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gold-300 mb-1">Giới tính (Nam tả Nữ hữu)</label>
+            <select id="palmGender" class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="Nam">👨 Nam (Xem tay trái chủ đạo)</option>
+              <option value="Nữ">👩 Nữ (Xem tay phải chủ đạo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1">Điều bạn muốn hỏi thêm (tùy chọn)</label>
+          <input type="text" id="palmQuestionInput" placeholder="VD: Xem giúp mình đường tình duyên, công danh và sức khỏe..." class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-purple-300/45 focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-gold-500/25 bg-cosmic-900/75 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeModal('palmistryModal')" class="px-4 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-xs sm:text-sm">Đóng</button>
+        <button type="button" id="submitPalmBtn" onclick="submitPalmistryToChat()" disabled class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 disabled:opacity-40 text-cosmic-950 font-bold text-xs sm:text-sm shadow-lg transition-all">
+          🔍 Gửi Ảnh Để AI Xem Chỉ Tay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: BÓI 12 CUNG HOÀNG ĐẠO (ASTROLOGY & ZODIAC)
+  ========================================================================= -->
+  <div id="zodiacModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-2xl max-h-[92dvh] flex flex-col rounded-3xl border border-gold-400/45 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 border-b border-gold-500/25 flex items-center justify-between shrink-0 bg-cosmic-900/70">
+        <div>
+          <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300">♈ Chiêm Tinh 12 Cung Hoàng Đạo</h2>
+          <p class="text-xs text-purple-200/75">Chọn cung Hoàng Đạo của bạn và chủ đề muốn AI luận giải.</p>
+        </div>
+        <button onclick="closeModal('zodiacModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Lưới 12 Cung Hoàng Đạo -->
+        <div id="zodiacGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-2.5"></div>
+
+        <!-- Chủ đề xem & Cung đối phương (nếu xem tình duyên) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block text-xs font-medium text-gold-300 mb-1">Chủ đề muốn xem</label>
+            <select id="zodiacTopicSelect" onchange="togglePartnerZodiac()" class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="Tổng quan vận trình hôm nay & tuần này">✨ Tổng quan hôm nay & tuần này</option>
+              <option value="Tình duyên & Độ hợp cung với người ấy">💞 Tình duyên & Độ hợp cung</option>
+              <option value="Sự nghiệp, Học tập & Tài chính">💼 Sự nghiệp & Tài chính</option>
+              <option value="Tính cách ẩn giấu & Lời khuyên phát triển bản thân">🌙 Tính cách sâu thẳm & Lời khuyên</option>
+            </select>
+          </div>
+
+          <div id="partnerZodiacBox" class="hidden">
+            <label class="block text-xs font-medium text-gold-300 mb-1">Cung Hoàng Đạo của người ấy</label>
+            <select id="partnerZodiacSelect" class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1">Câu hỏi riêng cho chiêm tinh gia AI (tùy chọn)</label>
+          <input type="text" id="zodiacCustomQuestion" placeholder="VD: Tháng này cung của mình có cơ hội tình cảm mới không?" class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-purple-300/45 focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-gold-500/25 bg-cosmic-900/75 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeModal('zodiacModal')" class="px-4 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-xs sm:text-sm">Đóng</button>
+        <button type="button" onclick="submitZodiacToChat()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-cosmic-950 font-bold text-xs sm:text-sm shadow-lg transition-all">
+          ✨ Luận Giải Cung Hoàng Đạo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: BÓI THEO NGÀY SINH (THẦN SỐ HỌC & TỬ VI NGÀY SINH)
+  ========================================================================= -->
+  <div id="numerologyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-lg max-h-[92dvh] flex flex-col rounded-3xl border border-gold-400/45 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 border-b border-gold-500/25 flex items-center justify-between shrink-0 bg-cosmic-900/70">
+        <div>
+          <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300">🔢 Thần Số Học & Tử Vi Ngày Sinh</h2>
+          <p class="text-xs text-purple-200/75">Nhập ngày sinh dương lịch để tính Con Số Chủ Đạo, Ngũ Hành & vận trình 2026.</p>
+        </div>
+        <button onclick="closeModal('numerologyModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1">Họ và tên (tùy chọn)</label>
+          <input type="text" id="numFullName" placeholder="VD: Nguyễn Minh Anh" class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-purple-300/45 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1">Ngày / Tháng / Năm sinh (Dương lịch)</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <select id="birthDay" onchange="recalculateNumerologyPreview()" class="bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none"></select>
+            <select id="birthMonth" onchange="recalculateNumerologyPreview()" class="bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none"></select>
+            <select id="birthYear" onchange="recalculateNumerologyPreview()" class="bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none"></select>
+          </div>
+        </div>
+
+        <!-- Thẻ kết quả tính toán tự động -->
+        <div id="numerologyPreviewCard" class="rounded-2xl bg-gradient-to-br from-purple-950/90 via-cosmic-900 to-amber-950/40 border border-gold-400/50 p-4 space-y-3 shadow-inner">
+          <div class="flex items-center justify-between border-b border-gold-500/20 pb-2.5">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-purple-300">Con Số Chủ Đạo (Life Path)</div>
+              <div id="calcLifePathTitle" class="text-sm font-bold text-gold-300 mt-0.5">Số 7 — Nhà Chiêm Nghiệm</div>
+            </div>
+            <div id="calcLifePathBadge" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 text-cosmic-950 font-mystic font-bold text-2xl flex items-center justify-center shadow-lg">
+              7
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-cosmic-950/70 rounded-xl p-2.5 border border-purple-500/20">
+              <div class="text-purple-300/75 text-[11px]">Cung Hoàng Đạo</div>
+              <div id="calcZodiacText" class="font-semibold text-white mt-0.5">♈ Bạch Dương</div>
+            </div>
+            <div class="bg-cosmic-950/70 rounded-xl p-2.5 border border-purple-500/20">
+              <div class="text-purple-300/75 text-[11px]">Can Chi & Ngũ Hành</div>
+              <div id="calcCanChiText" class="font-semibold text-white mt-0.5">Canh Thìn • Mệnh Kim</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gold-300 mb-1">Khía cạnh muốn hỏi sâu hơn (tùy chọn)</label>
+          <input type="text" id="numQuestionInput" placeholder="VD: Phân tích sứ mệnh cuộc đời, công việc hợp mệnh và vận hạn năm 2026..." class="w-full bg-cosmic-950/90 border border-gold-500/35 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-purple-300/45 focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-gold-500/25 bg-cosmic-900/75 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeModal('numerologyModal')" class="px-4 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-xs sm:text-sm">Đóng</button>
+        <button type="button" onclick="submitNumerologyToChat()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-cosmic-950 font-bold text-xs sm:text-sm shadow-lg transition-all">
+          ✨ Luận Giải Ngày Sinh Với AI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 6: XÁC NHẬN XÓA LỊCH SỬ
+  ========================================================================= -->
+  <div id="clearModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-sm rounded-3xl p-5 border border-gold-400/35 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-red-500/15 border border-red-400/40 flex items-center justify-center mx-auto text-xl">🕯️</div>
+      <h3 class="font-mystic text-lg font-bold text-gold-300">Thanh Tẩy Không Gian Chat?</h3>
+      <p class="text-xs sm:text-sm text-purple-200/80">Toàn bộ lịch sử hỏi đáp hiện tại sẽ được xóa sạch để bắt đầu một phiên trải nghiệm mới.</p>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeModal('clearModal')" class="flex-1 py-2.5 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-sm font-medium">Giữ lại</button>
+        <button onclick="confirmClearChat()" class="flex-1 py-2.5 rounded-xl bg-red-600/85 hover:bg-red-500 text-white text-sm font-semibold">Xóa & Làm mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 8: HƯỚNG DẪN CÀI ĐẶT ỨNG DỤNG ANDROID (PWA / APK-LIKE STANDALONE)
+  ========================================================================= -->
+  <div id="androidInstallModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-md rounded-3xl border border-emerald-400/50 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 border-b border-emerald-500/25 flex items-center justify-between bg-gradient-to-r from-emerald-950/80 to-cosmic-900/90">
+        <h2 class="font-mystic text-base sm:text-lg font-bold text-emerald-300 flex items-center gap-2">
+          <span>📲</span> Cài Đặt App Lên Điện Thoại Android
+        </h2>
+        <button onclick="closeModal('androidInstallModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-purple-100 leading-relaxed">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-cosmic-950/80 border border-gold-400/35">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-800 to-amber-700 border border-gold-400 flex items-center justify-center text-2xl shrink-0 shadow-lg">🔮</div>
+          <div>
+            <div class="font-bold text-gold-300 text-sm">Astral Oracle AI</div>
+            <div class="text-[11px] text-emerald-300">Chế độ App Độc Lập • Toàn Màn Hình • Lắc Máy Xin Săm</div>
+          </div>
+        </div>
+
+        <div id="nativePromptAvailableBox" class="hidden">
+          <button type="button" onclick="executeNativeInstallPrompt()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-cosmic-950 font-bold text-sm shadow-lg transition-all">
+            ⚡ Nhấn Cài Đặt Ngay Vào Máy Android
+          </button>
+        </div>
+
+        <div class="space-y-2.5 bg-cosmic-950/65 p-3.5 rounded-2xl border border-purple-500/25 text-xs">
+          <div class="font-bold text-gold-300">Hướng dẫn cài đặt nhanh trên Chrome Android:</div>
+          <ol class="list-decimal ml-4 space-y-1.5 text-purple-100/90">
+            <li>Mở trang web này bằng trình duyệt <strong>Google Chrome</strong> trên điện thoại Android (qua đường dẫn HTTPS hoặc máy chủ local).</li>
+            <li>Chạm vào biểu tượng <strong>Menu 3 chấm (⋮)</strong> ở góc trên cùng bên phải trình duyệt.</li>
+            <li>Chọn <strong>"Cài đặt ứng dụng" (Install app)</strong> hoặc <strong>"Thêm vào màn hình chính" (Add to Home screen)</strong>.</li>
+            <li>Xác nhận <strong>Cài đặt</strong> — biểu tượng <strong>Astral Oracle AI</strong> sẽ xuất hiện trong ngăn kéo ứng dụng Android như một app gốc!</li>
+          </ol>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-gold-400/30 text-[11px] text-amber-200/90">
+          💡 <strong>Mẹo đóng gói file .APK:</strong> Nếu bạn muốn xuất hẳn file cài đặt <code>.apk</code> để chia sẻ, chỉ cần đưa file HTML này lên một link web miễn phí (như GitHub Pages / Netlify / Vercel) rồi dán link vào <strong>PWABuilder.com</strong> để tải gói Android APK chỉ trong 1 phút.
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-emerald-500/20 bg-cosmic-900/80 flex justify-end">
+        <button type="button" onclick="closeModal('androidInstallModal')" class="px-5 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 text-purple-200 text-xs font-semibold">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 9: HƯỚNG DẪN ĐƯA WEB LÊN HOSTING MIỄN PHÍ & CHIA SẺ LINK
+  ========================================================================= -->
+  <div id="shareHostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-md rounded-3xl border border-gold-400/50 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 border-b border-gold-500/25 flex items-center justify-between bg-cosmic-900/85">
+        <h2 class="font-mystic text-base sm:text-lg font-bold text-gold-300 flex items-center gap-2">
+          <span>🌐</span> Đưa Web Lên Hosting & Chia Sẻ
+        </h2>
+        <button onclick="closeModal('shareHostModal')" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-xs text-purple-100 leading-relaxed">
+        <div class="bg-cosmic-950/75 p-3.5 rounded-2xl border border-gold-500/30 space-y-2">
+          <div class="font-bold text-gold-300 text-sm">🚀 Cách đưa lên Hosting miễn phí trong 30 giây (Netlify Drop):</div>
+          <ol class="list-decimal ml-4 space-y-1.5 text-purple-100/90">
+            <li>Tải mã nguồn trang web này về máy và đổi tên file thành <code class="px-1.5 py-0.5 rounded bg-purple-900/70 text-gold-300 font-bold">index.html</code> (bỏ vào 1 thư mục riêng, ví dụ thư mục <code class="text-gold-200">astral-web</code>).</li>
+            <li>Truy cập <a href="https://app.netlify.com/drop" target="_blank" rel="noopener" class="text-emerald-300 underline font-semibold">app.netlify.com/drop</a> (miễn phí 100%, hỗ trợ sẵn HTTPS).</li>
+            <li>Kéo thả thư mục <code class="text-gold-200">astral-web</code> vào trang web đó — Netlify sẽ cấp ngay cho bạn 1 đường link dạng <code class="text-amber-200">https://ten-web.netlify.app</code> để gửi chia sẻ cho mọi người!</li>
+          </ol>
+        </div>
+
+        <div class="p-3 rounded-xl bg-rose-950/50 border border-rose-400/35 text-[11px] text-rose-200">
+          ⚠️ <strong>Lưu ý bảo mật API Key khi chia sẻ công khai:</strong> Nếu bạn gửi link cho nhiều người dùng, không nên gắn cứng API Key cá nhân trong code; hãy để mỗi người tự nhập Key miễn phí của họ ở nút <strong>"API Key"</strong> (hoặc dùng chế độ Demo có sẵn).
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input type="text" id="currentShareUrlInput" readonly class="flex-1 bg-cosmic-950 border border-gold-500/35 rounded-xl px-3 py-2 text-xs text-gold-200 focus:outline-none" />
+          <button type="button" onclick="copyCurrentShareUrl()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 text-cosmic-950 font-bold text-xs shrink-0 active:scale-95">
+            📋 Copy Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-cosmic-800/95 border border-gold-400/60 text-gold-200 text-xs sm:text-sm shadow-xl backdrop-blur-md"></div>
+
+  <script>
+    // =========================================================================
+    // 🔑 CẤU HÌNH API KEY MẶC ĐỊNH (DÁN KEY GEMINI CỦA BẠN VÀO ĐÂY)
+    // Hướng dẫn: Dán chuỗi API Key (bắt đầu bằng "AIzaSy...") vào giữa dấu ngoặc kép bên dưới.
+    // Khi có key mặc định, web sẽ tự động tắt chế độ Demo và dùng AI thật ngay khi mở trang!
+    // =========================================================================
+    const DEFAULT_GEMINI_API_KEY = ""; // <-- DÁN KEY VÀO ĐÂY, VÍ DỤ: "AIzaSyD-xxxxxxxxxxxxxxx"
+
+    // =========================================================================
+    // 1. DỮ LIỆU HUYỀN HỌC (78 LÁ TAROT + ARTWORK SVG, 12 CUNG, THẦN SỐ HỌC)
+    // =========================================================================
+    const ROMAN_NUMERALS = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
+
+    const MAJOR_ARCANA = [
+      { id: "maj_0", num: 0, nameEn: "The Fool", nameVi: "Kẻ Khờ", symbol: "🃏", theme: "#6366f1", uprightMeaning: "Khởi đầu mới đầy tự do, tinh thần phiêu lưu, niềm tin thuần khiết vào hành trình phía trước", reversedMeaning: "Sự liều lĩnh thiếu suy tính, do dự không dám bước đi hoặc bị phân tâm" },
+      { id: "maj_1", num: 1, nameEn: "The Magician", nameVi: "Nhà Ảo Thuật", symbol: "🪄", theme: "#f59e0b", uprightMeaning: "Sức mạnh sáng tạo, khả năng hiện thực hóa mục tiêu, tự tin làm chủ nguồn lực", reversedMeaning: "Lãng phí tài năng, thiếu tập trung hoặc bị đánh lừa bởi vẻ bề ngoài" },
+      { id: "maj_2", num: 2, nameEn: "The High Priestess", nameVi: "Nữ Tư Tế", symbol: "🌙", theme: "#3b82f6", uprightMeaning: "Trực giác nhạy bén, trí tuệ nội tâm sâu sắc, bí mật dần được hé lộ", reversedMeaning: "Bỏ qua tiếng nói trực giác, giữ kín cảm xúc quá mức hoặc thông tin chưa rõ ràng" },
+      { id: "maj_3", num: 3, nameEn: "The Empress", nameVi: "Nữ Hoàng", symbol: "👑", theme: "#10b981", uprightMeaning: "Sự trù phú, nuôi dưỡng, tình yêu thương ấm áp và sức sáng tạo nảy nở", reversedMeaning: "Phụ thuộc cảm xúc, bỏ bê chăm sóc bản thân hoặc bế tắc sáng tạo" },
+      { id: "maj_4", num: 4, nameEn: "The Emperor", nameVi: "Hoàng Đế", symbol: "🏛️", theme: "#ef4444", uprightMeaning: "Kỷ luật vững vàng, quyền uy, cấu trúc ổn định và tinh thần lãnh đạo", reversedMeaning: "Kiểm soát cứng nhắc, độc đoán hoặc thiếu kỷ luật trong kế hoạch" },
+      { id: "maj_5", num: 5, nameEn: "The Hierophant", nameVi: "Giáo Hoàng", symbol: "🗝️", theme: "#d97706", uprightMeaning: "Giá trị truyền thống, lời khuyên từ người thầy, sự học hỏi và cam kết", reversedMeaning: "Phá vỡ khuôn mẫu cũ, tự tìm lối đi riêng hoặc nghi ngờ quy tắc" },
+      { id: "maj_6", num: 6, nameEn: "The Lovers", nameVi: "Tình Nhân", symbol: "💞", theme: "#ec4899", uprightMeaning: "Sự hòa hợp tâm hồn, tình yêu sâu sắc và lựa chọn quan trọng từ trái tim", reversedMeaning: "Mâu thuẫn nội tâm, lệch nhịp trong tình cảm hoặc né tránh quyết định" },
+      { id: "maj_7", num: 7, nameEn: "The Chariot", nameVi: "Cỗ Xe", symbol: "🛡️", theme: "#0ea5e9", uprightMeaning: "Ý chí kiên định, tiến bước mạnh mẽ vượt qua trở ngại để chiến thắng", reversedMeaning: "Mất phương hướng, nóng vội hoặc thiếu kiểm soát cảm xúc" },
+      { id: "maj_8", num: 8, nameEn: "Strength", nameVi: "Sức Mạnh", symbol: "🦁", theme: "#f97316", uprightMeaning: "Lòng dũng cảm dịu dàng, sự kiên nhẫn và khả năng chế ngự nỗi sợ", reversedMeaning: "Tự ti, nghi ngờ bản thân hoặc dễ bùng nổ cảm xúc" },
+      { id: "maj_9", num: 9, nameEn: "The Hermit", nameVi: "Ẩn Sĩ", symbol: "🏮", theme: "#8b5cf6", uprightMeaning: "Chiêm nghiệm nội tâm, tìm kiếm chân lý, khoảng lặng cần thiết để soi sáng", reversedMeaning: "Cô lập bản thân quá lâu, né tránh giao tiếp hoặc lạc lối trong suy nghĩ" },
+      { id: "maj_10", num: 10, nameEn: "Wheel of Fortune", nameVi: "Bánh Xe Số Phận", symbol: "☸️", theme: "#eab308", uprightMeaning: "Bước ngoặt may mắn, chu kỳ mới mở ra, vận hội thay đổi tích cực", reversedMeaning: "Trì hoãn ngoài ý muốn, kháng cự sự thay đổi hoặc giai đoạn thử thách" },
+      { id: "maj_11", num: 11, nameEn: "Justice", nameVi: "Công Lý", symbol: "⚖️", theme: "#14b8a6", uprightMeaning: "Sự công bằng, minh bạch, nhân quả rõ ràng và quyết định lý trí", reversedMeaning: "Thiếu công tâm, né tránh trách nhiệm hoặc chưa nhìn nhận đủ sự thật" },
+      { id: "maj_12", num: 12, nameEn: "The Hanged Man", nameVi: "Người Treo Ngược", symbol: "🙃", theme: "#06b6d4", uprightMeaning: "Tạm dừng để nhìn từ góc độ mới, buông bỏ kiểm soát, sự thức tỉnh", reversedMeaning: "Trì trệ vô ích, cố chấp bám víu hoặc sợ thay đổi góc nhìn" },
+      { id: "maj_13", num: 13, nameEn: "Death", nameVi: "Cái Chết (Chuyển Hóa)", symbol: "🦋", theme: "#64748b", uprightMeaning: "Khép lại chương cũ để tái sinh mạnh mẽ, sự lột xác hoàn toàn", reversedMeaning: "Sợ buông bỏ quá khứ, níu kéo điều đã hết duyên gây trì trệ" },
+      { id: "maj_14", num: 14, nameEn: "Temperance", nameVi: "Tiết Chế", symbol: "🏺", theme: "#22c55e", uprightMeaning: "Sự cân bằng hài hòa, chữa lành, kiên nhẫn dung hòa các mặt đối lập", reversedMeaning: "Mất cân bằng, nóng vội cực đoan hoặc thiếu sự tiết chế" },
+      { id: "maj_15", num: 15, nameEn: "The Devil", nameVi: "Ác Quỷ", symbol: "⛓️", theme: "#dc2626", uprightMeaning: "Sự ràng buộc, cám dỗ vật chất hoặc thói quen tiêu cực cần nhận diện", reversedMeaning: "Giải thoát khỏi xiềng xích tâm lý, lấy lại tự do và quyền làm chủ" },
+      { id: "maj_16", num: 16, nameEn: "The Tower", nameVi: "Tòa Tháp", symbol: "⚡", theme: "#f43f5e", uprightMeaning: "Biến cố bất ngờ phá vỡ ảo tưởng cũ, sự thức tỉnh đột ngột", reversedMeaning: "Tránh được khủng hoảng lớn hoặc đang kìm nén sự thay đổi tất yếu" },
+      { id: "maj_17", num: 17, nameEn: "The Star", nameVi: "Ngôi Sao", symbol: "🌟", theme: "#38bdf8", uprightMeaning: "Hy vọng tỏa sáng, sự chữa lành tâm hồn, niềm tin và cảm hứng bình yên", reversedMeaning: "Thiếu niềm tin tạm thời, nản lòng hoặc cảm thấy cạn năng lượng" },
+      { id: "maj_18", num: 18, nameEn: "The Moon", nameVi: "Mặt Trăng", symbol: "🌕", theme: "#818cf8", uprightMeaning: "Thế giới tiềm thức, giấc mơ, trực giác sâu nhưng cần cảnh giác ảo ảnh", reversedMeaning: "Nỗi sợ dần tan biến, sự thật sáng tỏ sau giai đoạn hoang mang" },
+      { id: "maj_19", num: 19, nameEn: "The Sun", nameVi: "Mặt Trời", symbol: "☀️", theme: "#fbbf24", uprightMeaning: "Niềm vui rực rỡ, thành công viên mãn, sự rõ ràng và nguồn năng lượng ấm áp", reversedMeaning: "Niềm vui đến chậm hơn dự kiến hoặc cần giữ sự khiêm nhường lạc quan" },
+      { id: "maj_20", num: 20, nameEn: "Judgement", nameVi: "Phán Xét", symbol: "🎺", theme: "#a855f7", uprightMeaning: "Tiếng gọi thức tỉnh, đánh giá lại chặng đường qua và bước sang tầm cao mới", reversedMeaning: "Tự phán xét bản thân quá khắt khe hoặc chần chừ trước tiếng gọi thay đổi" },
+      { id: "maj_21", num: 21, nameEn: "The World", nameVi: "Thế Giới", symbol: "🌍", theme: "#34d399", uprightMeaning: "Hoàn thành trọn vẹn một chu kỳ lớn, thành tựu viên mãn và hòa nhập", reversedMeaning: "Còn một mảnh ghép cuối chưa khép lại, cần kiên nhẫn hoàn tất" }
+    ];
+
+    const SUIT_CONFIG = [
+      { key: "Wands", nameVi: "Gậy", element: "Lửa", symbol: "🪄", color: "#f97316", desc: "đam mê, hành động và ý chí" },
+      { key: "Cups", nameVi: "Cốc", element: "Nước", symbol: "🏆", color: "#38bdf8", desc: "cảm xúc, tình yêu và trực giác" },
+      { key: "Swords", nameVi: "Kiếm", element: "Khí", symbol: "⚔️", color: "#a78bfa", desc: "trí tuệ, sự thật và quyết đoán" },
+      { key: "Pentacles", nameVi: "Tiền", element: "Đất", symbol: "🪙", color: "#eab308", desc: "tài chính, công việc và thực tế" }
+    ];
+
+    const RANKS = [
+      { r: "Ace", rVi: "Át", up: "Hạt giống khởi đầu mới tràn đầy năng lượng", rev: "Khởi đầu bị trì hoãn hoặc chưa đủ điều kiện chín muồi" },
+      { r: "Two", rVi: "2", up: "Sự cân bằng, lựa chọn và hợp tác bước đầu", rev: "Do dự phân vân, mất cân đối trong phối hợp" },
+      { r: "Three", rVi: "3", up: "Mở rộng phát triển, làm việc nhóm và tín hiệu tích cực", rev: "Trì trệ tiến độ hoặc thiếu sự đồng lòng" },
+      { r: "Four", rVi: "4", up: "Nền tảng ổn định, nghỉ ngơi củng cố thành quả", rev: "Sự gò bó trì trệ, cần bước ra khỏi vùng an toàn" },
+      { r: "Five", rVi: "5", up: "Thử thách cọ xát giúp trưởng thành và rèn bản lĩnh", rev: "Hóa giải xung đột, vượt qua giai đoạn căng thẳng" },
+      { r: "Six", rVi: "6", up: "Sự hài hòa, chia sẻ, ghi nhận và tiến triển thuận lợi", rev: "Kỳ vọng chưa được đáp lại hoặc vướng bận chuyện cũ" },
+      { r: "Seven", rVi: "7", up: "Kiên trì giữ vững lập trường, đánh giá chiến lược", rev: "Nghi ngờ bản thân, phân tán sức lực" },
+      { r: "Eight", rVi: "8", up: "Tốc độ, sự tập trung cao độ và rèn luyện kỹ năng", rev: "Nóng vội hoặc cảm giác mắc kẹt trong lặp lại" },
+      { r: "Nine", rVi: "9", up: "Sự kiên cường gần chạm đích, tự chủ vững vàng", rev: "Mệt mỏi phòng thủ quá mức, cần thả lỏng" },
+      { r: "Ten", rVi: "10", up: "Đỉnh điểm của một chu kỳ, hoàn tất và gặt hái", rev: "Áp lực trách nhiệm nặng nề cần được san sẻ" },
+      { r: "Page", rVi: "Tiểu Đồng", up: "Tin tức mới, sự tò mò học hỏi và tinh thần tươi trẻ", rev: "Thiếu kinh nghiệm hoặc tin tức đến chậm" },
+      { r: "Knight", rVi: "Kỵ Sĩ", up: "Hành động nhiệt huyết, dấn thân theo đuổi mục tiêu", rev: "Bốc đồng thiếu kiên nhẫn hoặc trì hoãn hành động" },
+      { r: "Queen", rVi: "Hoàng Hậu", up: "Sự thấu cảm, chín chắn và làm chủ năng lượng nội tại", rev: "Nhạy cảm quá mức hoặc mất kết nối với bản thân" },
+      { r: "King", rVi: "Quốc Vương", up: "Tầm nhìn lãnh đạo, bản lĩnh vững vàng và thành thạo", rev: "Cứng nhắc, kiểm soát hoặc thiếu quyết đoán" }
+    ];
+
+    const MINOR_ARCANA = [];
+    SUIT_CONFIG.forEach(suit => {
+      RANKS.forEach((rank, idx) => {
+        MINOR_ARCANA.push({
+          id: `min_${suit.key.toLowerCase()}_${idx + 1}`,
+          num: idx + 1,
+          suitKey: suit.key,
+          nameEn: `${rank.r} of ${suit.key}`,
+          nameVi: `${rank.rVi} ${suit.nameVi}`,
+          arcana: `Ẩn Phụ • Bộ ${suit.nameVi} (${suit.element})`,
+          symbol: suit.symbol,
+          theme: suit.color,
+          uprightMeaning: `${rank.up} trong lĩnh vực ${suit.desc}`,
+          reversedMeaning: `${rank.rev} liên quan đến ${suit.desc}`
+        });
+      });
+    });
+
+    const FULL_TAROT_DECK = [
+      ...MAJOR_ARCANA.map(c => ({ ...c, arcana: "Ẩn Chính (Major Arcana)" })),
+      ...MINOR_ARCANA
+    ];
+
+    // Trình ánh xạ URL hình ảnh thật chuẩn bộ bài Rider-Waite-Smith 1909 (Wikimedia Commons Public Domain)
+    const RWS_MAJOR_FILES = [
+      "RWS_Tarot_00_Fool.jpg",
+      "RWS_Tarot_01_Magician.jpg",
+      "RWS_Tarot_02_High_Priestess.jpg",
+      "RWS_Tarot_03_Empress.jpg",
+      "RWS_Tarot_04_Emperor.jpg",
+      "RWS_Tarot_05_Hierophant.jpg",
+      "RWS_Tarot_06_Lovers.jpg",
+      "RWS_Tarot_07_Chariot.jpg",
+      "RWS_Tarot_08_Strength.jpg",
+      "RWS_Tarot_09_Hermit.jpg",
+      "RWS_Tarot_10_Wheel_of_Fortune.jpg",
+      "RWS_Tarot_11_Justice.jpg",
+      "RWS_Tarot_12_Hanged_Man.jpg",
+      "RWS_Tarot_13_Death.jpg",
+      "RWS_Tarot_14_Temperance.jpg",
+      "RWS_Tarot_15_Devil.jpg",
+      "RWS_Tarot_16_Tower.jpg",
+      "RWS_Tarot_17_Star.jpg",
+      "RWS_Tarot_18_Moon.jpg",
+      "RWS_Tarot_19_Sun.jpg",
+      "RWS_Tarot_20_Judgement.jpg",
+      "RWS_Tarot_21_World.jpg"
+    ];
+
+    function getRealTarotImageUrl(card) {
+      let fileName = "";
+      if (card.id.startsWith("maj_")) {
+        fileName = RWS_MAJOR_FILES[card.num] || RWS_MAJOR_FILES[0];
+      } else {
+        const suitCap = card.suitKey || "Wands";
+        const numPad = String(card.num).padStart(2, "0");
+        fileName = `${suitCap}${numPad}.jpg`;
+      }
+      return `https://commons.wikimedia.org/wiki/Special:FilePath/${fileName}?width=360`;
+    }
+
+    // Trình tạo hình minh họa lá bài Tarot (Ưu tiên ảnh thật Rider-Waite-Smith, có fallback SVG nghệ thuật)
+    function generateTarotCardSVG(card) {
+      const roman = card.id.startsWith("maj_") ? (ROMAN_NUMERALS[card.num] || "✦") : (card.num <= 10 ? card.num : card.nameEn.split(" ")[0][0]);
+      const color = card.theme || "#d4af37";
+      const rotateStyle = card.isReversed ? 'style="transform: rotate(180deg);"' : '';
+      const realImgUrl = getRealTarotImageUrl(card);
+
+      return `
+        <div class="relative w-full h-full rounded-xl overflow-hidden border-2 border-gold-400 bg-cosmic-950 select-none" ${rotateStyle}>
+          <img
+            src="${realImgUrl}"
+            alt="${card.nameEn}"
+            loading="lazy"
+            class="w-full h-full object-cover block"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 160 240" class="w-full h-full hidden select-none">
+            <defs>
+              <linearGradient id="bg_${card.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1a103c" />
+                <stop offset="50%" stop-color="#0d0822" />
+                <stop offset="100%" stop-color="#1f1235" />
+              </linearGradient>
+              <radialGradient id="glow_${card.id}" cx="50%" cy="46%" r="45%">
+                <stop offset="0%" stop-color="${color}" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="${color}" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect x="2" y="2" width="156" height="236" rx="14" fill="url(#bg_${card.id})" stroke="#d4af37" stroke-width="2.5" />
+            <circle cx="80" cy="112" r="64" fill="url(#glow_${card.id})" />
+            <text x="80" y="28" text-anchor="middle" fill="#fce588" font-family="Cinzel, serif" font-size="13" font-weight="700">${roman}</text>
+            <text x="80" y="126" text-anchor="middle" font-size="44">${card.symbol}</text>
+            <text x="80" y="203" text-anchor="middle" fill="#fce588" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">${card.nameVi}</text>
+            <text x="80" y="218" text-anchor="middle" fill="#c4b5fd" font-family="Cinzel, serif" font-size="8.5">${card.nameEn.toUpperCase()}</text>
+          </svg>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-1.5 py-1 text-center pointer-events-none">
+            <div class="text-[9px] sm:text-[10px] font-bold text-gold-300 truncate leading-tight">${card.nameVi}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // DỮ LIỆU 100 LÁ SĂM LINH ỨNG TIÊN ĐOÁN NĂM TỚI (1 ĐẾN 100)
+    // =========================================================================
+    const XIN_SAM_BASE_TEMPLATES = [
+      { rank: "Thượng Thượng Săm", title: "Rồng Bay Phượng Múa — Vận Hội Mở Rộng", poem: "Mây lành tụ hội ánh dương soi,\nRồng vượt Long Môn thỏa chí rồi.\nNăm tới công danh đều rạng rỡ,\nTài lộc tự nhiên đến tận nơi.", meaning: "Quẻ đại cát, báo hiệu thời cơ chín muồi để bứt phá mạnh mẽ.", nextYear: "Năm tới sự nghiệp thăng tiến vượt bậc, cầu tài đắc tài, gia đạo hòa thuận vui tươi." },
+      { rank: "Thượng Cát Săm", title: "Xuân Về Hoa Nở — Quý Nhân Phù Trợ", poem: "Đông tàn tuyết lạnh đã qua mau,\nXuân đến vườn hoa nở rực màu.\nGặp được quý nhân tay nâng đỡ,\nMưu sự thành công chẳng lo âu.", meaning: "Khó khăn cũ dần tan biến, có người tốt xuất hiện giúp đỡ đúng lúc.", nextYear: "Năm tới mọi kế hoạch ấp ủ đều khởi sắc, gặp gỡ đối tác và nhân duyên tốt lành." },
+      { rank: "Thượng Cát Săm", title: "Thuận Buồm Xuôi Gió — Danh Lợi Song Toàn", poem: "Gió thuận căng buồm vượt biển khơi,\nSóng êm nước lặng sáng khung trời.\nChí lớn bền tâm ắt đạt nguyện,\nBình an hạnh phúc suốt năm mới.", meaning: "Năng lượng hanh thông, tiến bước vững vàng không gặp trở ngại lớn.", nextYear: "Năm tới thuận lợi cho việc mở rộng kinh doanh, chuyển đổi công việc hoặc đầu tư dài hạn." },
+      { rank: "Thượng Thượng Săm", title: "Ngọc Sáng Trong Đá — Tài Hoa Tỏa Sáng", poem: "Ngọc quý ẩn mình đợi thời cơ,\nMài giũa công phu sáng bất ngờ.\nNăm mới danh thơm vang bốn cõi,\nPhúc lộc dồi dào tựa giấc mơ.", meaning: "Nỗ lực bền bỉ bấy lâu sắp được đền đáp xứng đáng.", nextYear: "Năm tới bạn khẳng định được vị thế bản thân, thu nhập gia tăng rõ rệt." },
+      { rank: "Trung Cát Săm", title: "Tích Tiểu Thành Đại — Kiên Trì Hái Quả", poem: "Gieo hạt chăm bẵm dưới nắng mai,\nChớ vội nóng lòng bởi đường dài.\nThu sang trĩu quả đầy cành lá,\nVững bước bền tâm ắt thành tài.", meaning: "Thành công đến từ sự tích lũy từng bước chắc chắn, tránh nóng vội.", nextYear: "Nửa đầu năm tới cần kiên nhẫn củng cố nền tảng, nửa cuối năm gặt hái thành quả ngọt ngào." },
+      { rank: "Trung Cát Săm", title: "Trăng Sáng Qua Mây — Tâm An Vạn Sự An", poem: "Mây mù thoáng chốc che vầng nguyệt,\nGió nhẹ thổi qua sáng lại liền.\nGiữ lòng thanh tịnh đừng dao động,\nNăm tới an khang phúc tự nhiên.", meaning: "Những băn khoăn hiện tại chỉ là tạm thời, mọi việc rồi sẽ sáng tỏ.", nextYear: "Năm tới tình cảm và tinh thần ổn định, hóa giải được hiểu lầm cũ, sức khỏe dồi dào." },
+      { rank: "Thượng Cát Săm", title: "Hỷ Tước Báo Tin — Song Hỷ Lâm Môn", poem: "Chim khách đầu cành hót tiếng vui,\nTin lành từ xa sắp tới nơi.\nTình duyên gắn kết thêm bền chặt,\nTài lộc hanh thông rạng nụ cười.", meaning: "Điềm báo có tin vui bất ngờ về tình cảm, gia đình hoặc công việc.", nextYear: "Năm tới dễ có hỷ sự, gặp gỡ tri kỷ hoặc nhận được cơ hội hợp tác đầy triển vọng." },
+      { rank: "Trung Bình Săm", title: "Thủ Cựu Đợi Thời — Cẩn Trọng Từng Bước", poem: "Đường xa chớ vội bước chân nhanh,\nGiữ vững nếp nhà dạ an lành.\nViệc lớn nên bàn cùng trưởng bối,\nQua cơn thử thách lại trời xanh.", meaning: "Nên giữ thế ổn định, tránh mạo hiểm đầu tư quá sức trong giai đoạn chuyển giao.", nextYear: "Năm tới bình ổn, lấy chữ 'Tín' và sự cẩn trọng làm gốc thì mọi việc đều bình an vô sự." },
+      { rank: "Trung Cát Săm", title: "Cá Chép Hóa Rồng — Vượt Vũ Môn Quan", poem: "Sóng cả chẳng sờn chí kình ngư,\nVượt qua ghềnh thác hóa rồng bay.\nHọc hành thi cử đều đỗ đạt,\nCông danh rạng rỡ ở tầm tay.", meaning: "Có thử thách nhỏ ở bước đầu nhưng vượt qua sẽ tạo bước ngoặt lớn.", nextYear: "Năm tới rất vượng cho học tập, thi cử, thăng chức hoặc khởi đầu dự án mới." },
+      { rank: "Hạ Khởi Thượng Săm", title: "Khổ Tận Cam Lai — Sau Cơn Mưa Trời Lại Sáng", poem: "Mưa dầm rồi cũng tạnh mây tan,\nNắng ấm chan hòa khắp thế gian.\nChuyện cũ buông đi lòng nhẹ nhõm,\nNăm mới đón chào vận bình an.", meaning: "Giai đoạn vất vả nhất đã ở lại phía sau, vận khí đang đi lên rõ rệt.", nextYear: "Năm tới chuyển hung hóa cát, tài chính dần phục hồi và mở ra hướng đi mới tích cực." }
+    ];
+
+    const XIN_SAM_100 = Array.from({ length: 100 }, (_, idx) => {
+      const num = idx + 1;
+      const tpl = XIN_SAM_BASE_TEMPLATES[idx % XIN_SAM_BASE_TEMPLATES.length];
+      // Điều chỉnh sắc thái riêng cho từng số để 100 lá săm đều độc đáo
+      const specialTitles = {
+        1: "Khai Thiên Tích Địa — Vạn Sự Khởi Đầu Lành",
+        8: "Bát Phương Tụ Lộc — Tài Nguyên Dồi Dào",
+        9: "Cửu Trùng Cao Vút — Công Danh Hiển Đạt",
+        16: "Nhất Lộ Thuận Phong — Đi Xa Gặp Quý Nhân",
+        24: "Hoa Khai Phú Quý — Gia Đạo Bình An",
+        36: "Tam Thập Lục Kế — Trí Tuệ Khai Thông",
+        66: "Lục Lục Đại Thuận — Trăm Bề Suôn Sẻ",
+        68: "Lộc Phát Song Hành — Kinh Doanh Thịnh Vượng",
+        79: "Thần Tài Gõ Cửa — Phúc Lộc Đầy Nhà",
+        88: "Song Phát Đại Cát — Danh Lợi Viên Mãn",
+        99: "Cửu Cửu Trường Tồn — Phúc Thọ An Khang",
+        100: "Bách Sự Viên Mãn — Đại Cát Đại Lợi"
+      };
+      return {
+        number: num,
+        rank: [1, 8, 9, 16, 24, 66, 68, 79, 88, 99, 100].includes(num) ? "Thượng Thượng Săm" : tpl.rank,
+        title: specialTitles[num] || `${tpl.title} (Quẻ Số ${num})`,
+        poem: tpl.poem,
+        meaning: tpl.meaning,
+        nextYear: tpl.nextYear
+      };
+    });
+
+    const ZODIAC_SIGNS = [
+      { id: "aries", name: "Bạch Dương", en: "Aries", symbol: "♈", dates: "21/03 - 19/04", element: "Lửa 🔥", trait: "Nhiệt huyết, tiên phong, thẳng thắn và giàu năng lượng hành động" },
+      { id: "taurus", name: "Kim Ngưu", en: "Taurus", symbol: "♉", dates: "20/04 - 20/05", element: "Đất 🌍", trait: "Điềm tĩnh, kiên định, thực tế và trân trọng giá trị bền vững" },
+      { id: "gemini", name: "Song Tử", en: "Gemini", symbol: "♊", dates: "21/05 - 20/06", element: "Khí 💨", trait: "Linh hoạt, thông minh, giao tiếp cuốn hút và ham học hỏi" },
+      { id: "cancer", name: "Cự Giải", en: "Cancer", symbol: "♋", dates: "21/06 - 22/07", element: "Nước 💧", trait: "Sâu sắc, giàu lòng trắc ẩn, trực giác mạnh và hết lòng vì gia đình" },
+      { id: "leo", name: "Sư Tử", en: "Leo", symbol: "♌", dates: "23/07 - 22/08", element: "Lửa 🔥", trait: "Tự tin, hào phóng, ấm áp và có sức hút tỏa sáng tự nhiên" },
+      { id: "virgo", name: "Xử Nữ", en: "Virgo", symbol: "♍", dates: "23/08 - 22/09", element: "Đất 🌍", trait: "Tinh tế, tỉ mỉ, phân tích sắc bén và luôn hướng tới sự hoàn thiện" },
+      { id: "libra", name: "Thiên Bình", en: "Libra", symbol: "♎", dates: "23/09 - 22/10", element: "Khí 💨", trait: "Hài hòa, công tâm, yêu cái đẹp và khéo léo trong đối nhân xử thế" },
+      { id: "scorpio", name: "Bọ Cạp", en: "Scorpio", symbol: "♏", dates: "23/10 - 21/11", element: "Nước 💧", trait: "Bí ẩn, mãnh liệt, sâu sắc và có nội lực tái sinh mạnh mẽ" },
+      { id: "sagittarius", name: "Nhân Mã", en: "Sagittarius", symbol: "♐", dates: "22/11 - 21/12", element: "Lửa 🔥", trait: "Lạc quan, yêu tự do, triết lý sâu rộng và thích khám phá chân trời mới" },
+      { id: "capricorn", name: "Ma Kết", en: "Capricorn", symbol: "♑", dates: "22/12 - 19/01", element: "Đất 🌍", trait: "Bản lĩnh, kỷ luật, kiên trì chinh phục đỉnh cao sự nghiệp" },
+      { id: "aquarius", name: "Bảo Bình", en: "Aquarius", symbol: "♒", dates: "20/01 - 18/02", element: "Khí 💨", trait: "Độc đáo, sáng tạo đột phá, nhân văn và tư duy vượt thời đại" },
+      { id: "pisces", name: "Song Ngư", en: "Pisces", symbol: "♓", dates: "19/02 - 20/03", element: "Nước 💧", trait: "Mộng mơ, nghệ sĩ, nhạy cảm tâm linh và giàu lòng vị tha" }
+    ];
+
+    const LIFE_PATH_INFO = {
+      1: { title: "Người Tiên Phong Độc Lập", desc: "Mang năng lượng lãnh đạo bẩm sinh, bản lĩnh tự chủ, dám nghĩ dám làm và mở lối đi riêng." },
+      2: { title: "Người Kết Nối Hòa Giải", desc: "Nhạy cảm, tinh tế, giàu lòng thấu cảm và có năng khiếu xây dựng sự hài hòa trong các mối quan hệ." },
+      3: { title: "Người Truyền Cảm Hứng Sáng Tạo", desc: "Hoạt ngôn, lạc quan, giàu trí tưởng tượng nghệ thuật và lan tỏa niềm vui đến mọi người." },
+      4: { title: "Người Kiến Tạo Nền Tảng", desc: "Kỷ luật, thực tế, đáng tin cậy và có khả năng xây dựng thành tựu vững chắc bằng sự kiên trì." },
+      5: { title: "Người Tự Do Khám Phá", desc: "Linh hoạt, yêu trải nghiệm mới mẻ, thích nghi nhanh và mang nguồn năng lượng phiêu lưu." },
+      6: { title: "Người Nuôi Dưỡng Yêu Thương", desc: "Giàu trách nhiệm, ấm áp, luôn quan tâm chăm sóc gia đình và cộng đồng bằng trái tim chân thành." },
+      7: { title: "Nhà Chiêm Nghiệm Trí Tuệ", desc: "Có chiều sâu nội tâm, trực giác sắc bén, yêu thích phân tích bản chất sự vật và tri thức huyền học." },
+      8: { title: "Nhà Điều Hành Thịnh Vượng", desc: "Tư duy chiến lược mạnh mẽ, bản lĩnh quản trị, thu hút thành công vật chất và quyền lực." },
+      9: { title: "Người Phụng Sự Nhân Văn", desc: "Bao dung, lý tưởng lớn, giàu lòng trắc ẩn và mang sứ mệnh lan tỏa giá trị tốt đẹp cho cộng đồng." },
+      11: { title: "Bậc Thầy Trực Giác (Master 11)", desc: "Sở hữu trực giác tâm linh cực kỳ nhạy bén, khả năng truyền cảm hứng và khai sáng tinh thần." },
+      22: { title: "Kiến Trúc Sư Đại Tài (Master 22)", desc: "Tầm nhìn vĩ mô kết hợp năng lực thực thi mạnh mẽ để kiến tạo những công trình lớn lao." },
+      33: { title: "Bậc Thầy Chữa Lành (Master 33)", desc: "Trái tim bác ái vô điều kiện, mang năng lượng nâng đỡ, chữa lành và dẫn dắt tinh thần." }
+    };
+
+    const SYSTEM_PROMPT = `Bạn là Astral Oracle AI — bậc thầy huyền học uyên bác, ấm áp, tinh tế và thấu cảm, am hiểu sâu sắc 5 bộ môn:
+1. Bói Bài Tarot 78 lá Rider-Waite-Smith (kết hợp biểu tượng học, nghĩa xuôi/ngược và ngữ cảnh trải bài).
+2. Xem Chỉ Tay Nhân Tướng Học (phân tích đường Sinh Đạo, Trí Đạo, Tâm Đạo, Công Danh, các gò bàn tay từ ảnh người dùng gửi).
+3. Thảy Thẻ Xin Săm Linh Ứng 100 Quẻ (luận giải thơ săm, cát hung và tiên đoán vận trình năm tới).
+4. Chiêm Tinh Học 12 Cung Hoàng Đạo (nguyên tố, hành tinh chủ quản, vận trình và độ hòa hợp).
+5. Thần Số Học Pythagoras & Tử Vi Ngũ Hành theo ngày sinh.
+
+Nguyên tắc trả lời:
+- Luôn trả lời bằng tiếng Việt tự nhiên, truyền cảm, có cấu trúc rõ ràng (dùng tiêu đề nhỏ, gạch đầu dòng, in đậm ý chính).
+- Giữ thái độ tích cực, mang tính định hướng và chữa lành; tuyệt đối không hù dọa mê tín hay phán xét tiêu cực cực đoan.
+- Khi có ảnh bàn tay gửi kèm, hãy quan sát kỹ các đường chỉ tay thực tế trong ảnh để nhận xét cụ thể trước khi đưa ra lời khuyên.`;
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ
+    // =========================================================================
+    const STORAGE_KEYS = {
+      API_KEY: 'astral_oracle_gemini_key_v1',
+      MODEL: 'astral_oracle_gemini_model_v1',
+      CHAT_HISTORY: 'astral_oracle_chat_history_v1'
+    };
+
+    const state = {
+      apiKey: (localStorage.getItem(STORAGE_KEYS.API_KEY) || DEFAULT_GEMINI_API_KEY || "").trim(),
+      model: localStorage.getItem(STORAGE_KEYS.MODEL) || 'gemini-2.5-flash',
+      activeMode: 'tarot',
+      spreadCount: 1,
+      candidateCards: [],
+      selectedIndices: [],
+      drawnCards: [],
+      pendingImage: null,
+      shakeCount: 0,
+      targetShakes: 6,
+      drawnSam: null,
+      selectedZodiacId: 'aries',
+      calcNumerology: null,
+      chatHistory: [],
+      isGenerating: false
+    };
+
+    // =========================================================================
+    // 3. TIỆN ÍCH GIAO DIỆN CHUNG (NỀN SAO, MODAL, TOAST)
+    // =========================================================================
+    function createStarfield() {
+      const container = document.getElementById('starfield');
+      if (!container) return;
+      let html = '';
+      for (let i = 0; i < 65; i++) {
+        const left = (Math.random() * 100).toFixed(2);
+        const top = (Math.random() * 100).toFixed(2);
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        const delay = (Math.random() * 3.5).toFixed(2);
+        html += `<span class="absolute rounded-full bg-gold-300/70 animate-twinkle" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;animation-delay:${delay}s;"></span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function spawnGoldenSparkles(x, y) {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = 'sparkle-particle';
+        const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+        const dist = 35 + Math.random() * 55;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.width = `${4 + Math.random() * 4}px`;
+        p.style.height = p.style.width;
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 780);
+      }
+    }
+
+    // =========================================================================
+    // 4. QUẢN LÝ CÀI ĐẶT GEMINI API KEY
+    // =========================================================================
+    function updateApiStatusUI() {
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      if (!dot || !text) return;
+      if (state.apiKey && state.apiKey.trim().length > 10) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0';
+        const isHardcoded = DEFAULT_GEMINI_API_KEY && state.apiKey === DEFAULT_GEMINI_API_KEY.trim();
+        text.textContent = `${isHardcoded ? 'Key Mặc Định' : 'Đã kết nối'} • ${state.model}`;
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        text.textContent = 'Chế độ Dùng thử (Demo)';
+      }
+    }
+
+    function openApiModal() {
+      document.getElementById('geminiKeyInput').value = state.apiKey || '';
+      document.getElementById('geminiModelSelect').value = state.model || 'gemini-2.5-flash';
+      openModal('apiModal');
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('geminiKeyInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function saveApiSettings() {
+      const keyVal = document.getElementById('geminiKeyInput').value.trim();
+      const modelVal = document.getElementById('geminiModelSelect').value;
+      state.apiKey = keyVal;
+      state.model = modelVal;
+      if (keyVal) {
+        localStorage.setItem(STORAGE_KEYS.API_KEY, keyVal);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.API_KEY);
+      }
+      localStorage.setItem(STORAGE_KEYS.MODEL, modelVal);
+      updateApiStatusUI();
+      closeModal('apiModal');
+      showToast(keyVal ? '🔑 Đã lưu cấu hình Gemini API Key!' : '✨ Đã chuyển sang chế độ Dùng thử');
+    }
+
+    function useDemoMode() {
+      state.apiKey = '';
+      localStorage.removeItem(STORAGE_KEYS.API_KEY);
+      document.getElementById('geminiKeyInput').value = '';
+      updateApiStatusUI();
+      closeModal('apiModal');
+      showToast('✨ Đang sử dụng chế độ Dùng thử (Demo)');
+    }
+
+    // =========================================================================
+    // 5. CHUYỂN ĐỔI 5 CHẾ ĐỘ HUYỀN HỌC & THANH CÔNG CỤ NHANH
+    // =========================================================================
+    function switchMode(mode, openToolModal = false) {
+      state.activeMode = mode;
+      const modes = ['tarot', 'palmistry', 'xinsam', 'zodiac', 'numerology'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`tab_${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-gradient-to-r from-gold-500/30 to-purple-700/40 border-gold-400/75 text-gold-300 shadow-[0_0_12px_rgba(212,175,55,0.2)]';
+        } else {
+          btn.className = 'mode-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border bg-cosmic-900/60 border-purple-500/25 text-purple-200/80 hover:text-white hover:border-gold-500/40';
+        }
+      });
+
+      const iconMap = { tarot: '🃏', palmistry: '✋', xinsam: '🎋', zodiac: '♈', numerology: '🔢' };
+      document.getElementById('activeToolIcon').textContent = iconMap[mode] || '🔮';
+      renderDynamicQuickBar();
+
+      if (openToolModal) openCurrentModeTool();
+    }
+
+    function openCurrentModeTool() {
+      if (state.activeMode === 'tarot') openTarotModal();
+      else if (state.activeMode === 'palmistry') openModal('palmistryModal');
+      else if (state.activeMode === 'xinsam') openXinSamModal();
+      else if (state.activeMode === 'zodiac') openModal('zodiacModal');
+      else if (state.activeMode === 'numerology') openModal('numerologyModal');
+    }
+
+    function renderDynamicQuickBar() {
+      const bar = document.getElementById('dynamicQuickBar');
+      if (!bar) return;
+
+      const presets = {
+        tarot: [
+          { label: '🃏 Mở Bàn Trải Bài Rider-Waite 78 Lá', action: 'openTarotModal()', highlight: true },
+          { label: '⚡ Rút nhanh 1 lá hôm nay', action: 'triggerQuickOneCard()' },
+          { label: '💞 Hỏi về tình duyên sắp tới', action: "useQuickPrompt('Trải bài giúp mình xem vận trình tình duyên sắp tới có chuyển biến gì không?')" },
+          { label: '💼 Hỏi về công việc & tài lộc', action: "useQuickPrompt('Thông điệp Tarot nào dành cho công việc và tài chính của mình lúc này?')" }
+        ],
+        palmistry: [
+          { label: '✋ Tải ảnh bàn tay xem chỉ tay', action: "openModal('palmistryModal')", highlight: true },
+          { label: '📸 Chụp camera bàn tay', action: "document.getElementById('quickPalmFileInput').click()" },
+          { label: '❓ Cách xem đường Sinh Đạo & Trí Đạo', action: "useQuickPrompt('Giải thích giúp mình ý nghĩa đường Sinh Đạo, Trí Đạo và Tâm Đạo trên lòng bàn tay.')" }
+        ],
+        xinsam: [
+          { label: '🎋 Mở Ống Thẻ Lắc Xin Săm (100 Quẻ)', action: 'openXinSamModal()', highlight: true },
+          { label: '🏮 Xin săm vận trình năm tới', action: 'openXinSamModal()' },
+          { label: '📜 Ý nghĩa các hạng quẻ săm', action: "useQuickPrompt('Giải thích ý nghĩa phân loại Thượng Thượng Săm, Thượng Cát, Trung Cát và Hạ Săm khi đi xin săm đầu năm.')" }
+        ],
+        zodiac: [
+          { label: '♈ Chọn 12 Cung Hoàng Đạo', action: "openModal('zodiacModal')", highlight: true },
+          { label: '💞 Xem độ hợp cung tình yêu', action: "openModal('zodiacModal')" },
+          { label: '🌟 Cung nào may mắn nhất tuần này?', action: "useQuickPrompt('Tuần này những cung Hoàng Đạo nào gặp nhiều may mắn nhất về tình duyên và tài lộc?')" }
+        ],
+        numerology: [
+          { label: '🔢 Nhập Ngày Sinh & Tính Số Chủ Đạo', action: "openModal('numerologyModal')", highlight: true },
+          { label: '✨ Ý nghĩa Con Số Chủ Đạo', action: "useQuickPrompt('Giải thích ý nghĩa tổng quan của các Con Số Chủ Đạo từ 1 đến 9 và số Master 11, 22 trong Thần Số Học.')" },
+          { label: '🐉 Xem Ngũ Hành năm tới', action: "useQuickPrompt('Năng lượng ngũ hành năm tới tác động thế nào đến công việc và tình cảm của từng bản mệnh?')" }
+        ]
+      };
+
+      const items = presets[state.activeMode] || presets.tarot;
+      bar.innerHTML = items.map(item => `
+        <button type="button" onclick="${item.action}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+          item.highlight
+            ? 'bg-gradient-to-r from-gold-500/25 to-purple-600/35 border border-gold-400/60 text-gold-300 hover:border-gold-300 shadow-sm'
+            : 'bg-cosmic-900/80 hover:bg-cosmic-800 border border-purple-500/25 text-purple-200/85'
+        }">
+          ${item.label}
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. CHỨC NĂNG 1: BÀN TRẢI BÀI TAROT 78 LÁ RIDER-WAITE THẬT
+    // =========================================================================
+    function openTarotModal() {
+      reshuffleDeck(false);
+      openModal('tarotModal');
+    }
+
+    function setSpreadCount(count) {
+      state.spreadCount = count;
+      const btn1 = document.getElementById('spread1Btn');
+      const btn3 = document.getElementById('spread3Btn');
+      if (count === 1) {
+        btn1.className = 'flex-1 py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-gold-500/30 to-purple-600/35 border border-gold-400/65 text-gold-300';
+        btn3.className = 'flex-1 py-2 px-2 rounded-lg text-xs font-medium transition-all text-purple-300 hover:text-white';
+      } else {
+        btn3.className = 'flex-1 py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-gold-500/30 to-purple-600/35 border border-gold-400/65 text-gold-300';
+        btn1.className = 'flex-1 py-2 px-2 rounded-lg text-xs font-medium transition-all text-purple-300 hover:text-white';
+      }
+      reshuffleDeck(false);
+    }
+
+    function reshuffleDeck(animate = true) {
+      const shuffled = [...FULL_TAROT_DECK]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 18)
+        .map(card => ({
+          ...card,
+          isReversed: Math.random() < 0.35
+        }));
+
+      state.candidateCards = shuffled;
+      state.selectedIndices = [];
+      state.drawnCards = [];
+
+      renderTarotDeckGrid(animate);
+      renderTarotSpreadSlots();
+      updateTarotDrawControls();
+    }
+
+    function renderTarotDeckGrid(animate) {
+      const grid = document.getElementById('deckGrid');
+      if (!grid) return;
+      grid.innerHTML = state.candidateCards.map((_, idx) => {
+        const isSelected = state.selectedIndices.includes(idx);
+        const rx = ((idx % 2 === 0 ? 1 : -1) * (10 + (idx % 5) * 4)) + 'px';
+        const rr = ((idx % 2 === 0 ? 1 : -1) * (5 + (idx % 4) * 2)) + 'deg';
+        return `
+          <button
+            type="button"
+            id="deckCard_${idx}"
+            onclick="selectTarotDeckCard(${idx}, event)"
+            style="--shuf-x:${rx};--shuf-r:${rr};"
+            class="w-11 h-16 sm:w-14 sm:h-20 rounded-xl tarot-card-back flex items-center justify-center transition-transform hover:-translate-y-1.5 active:scale-95 ${animate ? 'animate-shuffle' : ''} ${isSelected ? 'deck-card-drawn' : ''}"
+          >
+            <span class="text-gold-400/80 text-xs sm:text-sm">✦</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTarotDeckCard(idx, event) {
+      if (state.selectedIndices.includes(idx)) return;
+      if (state.drawnCards.length >= state.spreadCount) {
+        showToast(`✨ Bạn đã rút đủ ${state.spreadCount} lá bài rồi!`);
+        return;
+      }
+
+      const positions = state.spreadCount === 1
+        ? ['Thông Điệp Chính']
+        : ['1. Quá Khứ', '2. Hiện Tại', '3. Tương Lai'];
+
+      const card = {
+        ...state.candidateCards[idx],
+        position: positions[state.drawnCards.length]
+      };
+
+      state.selectedIndices.push(idx);
+      state.drawnCards.push(card);
+
+      const cardEl = document.getElementById(`deckCard_${idx}`);
+      if (cardEl) {
+        cardEl.classList.add('deck-card-drawn');
+        const rect = cardEl.getBoundingClientRect();
+        spawnGoldenSparkles(event?.clientX || (rect.left + rect.width / 2), event?.clientY || (rect.top + rect.height / 2));
+      }
+
+      renderTarotSpreadSlots();
+      updateTarotDrawControls();
+    }
+
+    function autoDrawRemainingCards() {
+      const remaining = state.spreadCount - state.drawnCards.length;
+      if (remaining <= 0) return;
+      const availableIndices = state.candidateCards
+        .map((_, idx) => idx)
+        .filter(idx => !state.selectedIndices.includes(idx));
+
+      for (let i = 0; i < remaining && availableIndices.length > 0; i++) {
+        const pickPos = Math.floor(Math.random() * availableIndices.length);
+        const chosenIdx = availableIndices.splice(pickPos, 1)[0];
+        selectTarotDeckCard(chosenIdx, null);
+      }
+    }
+
+    function updateTarotDrawControls() {
+      const drawnCount = state.drawnCards.length;
+      const total = state.spreadCount;
+      const remaining = total - drawnCount;
+
+      document.getElementById('drawnProgressBadge').textContent = `${drawnCount} / ${total} lá`;
+      document.getElementById('confirmDrawBtn').disabled = remaining > 0;
+      document.getElementById('autoDrawBtn').disabled = remaining <= 0;
+
+      const instr = document.getElementById('drawInstruction');
+      if (remaining > 0) {
+        instr.innerHTML = `Chạm chọn thêm <strong class="text-gold-400">${remaining} lá bài úp</strong> trên bàn bên dưới:`;
+      } else {
+        instr.innerHTML = `<span class="text-emerald-300 font-semibold">✨ Đã hoàn tất trải bài! Nhấn nút vàng bên dưới để AI luận giải.</span>`;
+      }
+    }
+
+    function renderTarotSpreadSlots() {
+      const container = document.getElementById('spreadSlotsContainer');
+      if (!container) return;
+
+      const positions = state.spreadCount === 1
+        ? ['Thông Điệp Chính']
+        : ['1. Quá Khứ', '2. Hiện Tại', '3. Tương Lai'];
+
+      container.className = state.spreadCount === 1
+        ? 'grid grid-cols-1 max-w-xs mx-auto gap-3'
+        : 'grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4';
+
+      container.innerHTML = positions.map((posLabel, slotIdx) => {
+        const card = state.drawnCards[slotIdx];
+        if (!card) {
+          return `
+            <div class="rounded-2xl border-2 border-dashed border-gold-500/30 bg-cosmic-950/50 p-3 flex flex-col items-center justify-center min-h-[215px] text-center">
+              <div class="text-xs font-semibold text-gold-300/80 mb-2">${posLabel}</div>
+              <div class="w-24 h-36 rounded-xl border border-gold-500/20 flex items-center justify-center text-2xl text-gold-400/30">?</div>
+              <div class="text-[11px] text-purple-300/50 mt-2">Đang chờ rút bài...</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div onclick="inspectTarotCardByObj(${slotIdx}, 'modal', -1)" class="cursor-pointer rounded-2xl bg-cosmic-950/90 border border-gold-400/60 p-3 flex flex-col items-center text-center shadow-lg hover:border-gold-300 transition-all animate-slot-reveal">
+            <div class="w-full flex items-center justify-between gap-1 mb-2">
+              <span class="text-[11px] font-bold text-gold-300 truncate">${posLabel}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${card.isReversed ? 'bg-rose-500/25 text-rose-300' : 'bg-emerald-500/25 text-emerald-300'}">${card.isReversed ? '↓ NGƯỢC' : '↑ XUÔI'}</span>
+            </div>
+            <div class="w-28 h-44 rounded-xl overflow-hidden shadow-md">
+              ${generateTarotCardSVG(card)}
+            </div>
+            <div class="mt-2">
+              <div class="text-xs font-bold text-white">${card.nameVi}</div>
+              <div class="text-[10px] text-purple-300/75">${card.nameEn}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inspectTarotCardByObj(cardIdx, source, msgIdx) {
+      let card = null;
+      if (source === 'modal') {
+        card = state.drawnCards[cardIdx];
+      } else if (source === 'chat' && msgIdx >= 0) {
+        card = state.chatHistory[msgIdx]?.cards?.[cardIdx];
+      }
+      if (!card) return;
+
+      document.getElementById('inspectPositionBadge').textContent = card.position || 'Lá Bài Tarot';
+      document.getElementById('inspectCardArtwork').innerHTML = generateTarotCardSVG(card);
+      document.getElementById('inspectCardTitle').textContent = `${card.nameVi} (${card.nameEn})`;
+
+      const orientEl = document.getElementById('inspectCardOrientation');
+      if (card.isReversed) {
+        orientEl.textContent = '↓ Lá Ngược (Reversed)';
+        orientEl.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-rose-500/25 text-rose-300';
+      } else {
+        orientEl.textContent = '↑ Lá Xuôi (Upright)';
+        orientEl.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-300';
+      }
+
+      document.getElementById('inspectCardArcana').textContent = card.arcana || 'Tarot Rider-Waite-Smith';
+      document.getElementById('inspectCardMeaning').textContent = card.isReversed ? card.reversedMeaning : card.uprightMeaning;
+      openModal('cardInspectModal');
+    }
+
+    function triggerQuickOneCard() {
+      const randomCard = FULL_TAROT_DECK[Math.floor(Math.random() * FULL_TAROT_DECK.length)];
+      const drawn = {
+        ...randomCard,
+        isReversed: Math.random() < 0.35,
+        position: 'Thông Điệp Hôm Nay'
+      };
+      const statusText = drawn.isReversed ? 'Ngược (Reversed)' : 'Xuôi (Upright)';
+      processUserTurn({
+        mode: 'tarot',
+        text: `Mình vừa rút nhanh 1 lá bài Tarot cho hôm nay: **${drawn.nameVi} (${drawn.nameEn}) — ${statusText}**.\nNhờ thầy AI giải mã thông điệp vũ trụ dành cho mình nhé!`,
+        cards: [drawn]
+      });
+    }
+
+    function submitDrawnCardsToChat() {
+      if (state.drawnCards.length < state.spreadCount) return;
+      const topic = document.getElementById('tarotTopicSelect').value;
+      const question = document.getElementById('tarotQuestionInput').value.trim();
+      const cardsCopy = state.drawnCards.map(c => ({ ...c }));
+
+      closeModal('tarotModal');
+
+      const summaryList = cardsCopy
+        .map(c => `- **${c.position}:** ${c.nameVi} (${c.nameEn}) — *${c.isReversed ? 'Ngược' : 'Xuôi'}*`)
+        .join('\n');
+
+      let userText = `Mình vừa trải bài Tarot về **${topic}** và rút được:\n${summaryList}\n\nNhờ thầy AI luận giải chi tiết thông điệp của trải bài này giúp mình nhé!`;
+      if (question) userText += `\nCâu hỏi cụ thể của mình: *"${question}"*`;
+
+      processUserTurn({
+        mode: 'tarot',
+        text: userText,
+        cards: cardsCopy
+      });
+    }
+
+    // =========================================================================
+    // 7. CHỨC NĂNG 2: XEM CHỈ TAY QUA ẢNH (AI PALMISTRY VISION)
+    // =========================================================================
+    function compressAndReadPalmImage(file, callback) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('⚠️ Vui lòng chọn tệp hình ảnh hợp lệ!');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const base64Data = dataUrl.split(',')[1];
+          callback({ dataUrl, base64Data, mimeType: 'image/jpeg' });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePalmModalFile(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      compressAndReadPalmImage(file, (imgObj) => {
+        state.pendingImage = {
+          ...imgObj,
+          handSide: document.getElementById('palmHandSide').value,
+          gender: document.getElementById('palmGender').value
+        };
+        document.getElementById('palmUploadPlaceholder').classList.add('hidden');
+        document.getElementById('palmPreviewBox').classList.remove('hidden');
+        document.getElementById('palmModalPreviewImg').src = imgObj.dataUrl;
+        document.getElementById('submitPalmBtn').disabled = false;
+      });
+    }
+
+    function handleQuickFileSelect(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      compressAndReadPalmImage(file, (imgObj) => {
+        state.pendingImage = {
+          ...imgObj,
+          handSide: 'Bàn tay người dùng gửi',
+          gender: ''
+        };
+        const bar = document.getElementById('inlineImagePreviewBar');
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        document.getElementById('inlinePreviewThumb').src = imgObj.dataUrl;
+        document.getElementById('inlinePreviewMeta').textContent = `${file.name} • Nhấn Gửi để xem chỉ tay`;
+        switchMode('palmistry', false);
+      });
+      event.target.value = '';
+    }
+
+    function clearInlineImage() {
+      state.pendingImage = null;
+      const bar = document.getElementById('inlineImagePreviewBar');
+      bar.classList.add('hidden');
+      bar.classList.remove('flex');
+    }
+
+    function submitPalmistryToChat() {
+      if (!state.pendingImage) return;
+      const handSide = document.getElementById('palmHandSide').value;
+      const gender = document.getElementById('palmGender').value;
+      const question = document.getElementById('palmQuestionInput').value.trim();
+
+      const imgPayload = {
+        ...state.pendingImage,
+        handSide,
+        gender
+      };
+
+      clearInlineImage();
+      closeModal('palmistryModal');
+
+      let userText = `Mình gửi ảnh chụp **${handSide}** (Giới tính: **${gender}**). Nhờ thầy AI xem giúp mình các đường Sinh Đạo, Trí Đạo, Tâm Đạo, Công Danh và tổng quan vận trình qua bàn tay này nhé!`;
+      if (question) userText += `\nĐiều mình quan tâm nhất: *"${question}"*`;
+
+      processUserTurn({
+        mode: 'palmistry',
+        text: userText,
+        image: imgPayload
+      });
+    }
+
+    // =========================================================================
+    // 8. CHỨC NĂNG 3: CHIÊM TINH 12 CUNG HOÀNG ĐẠO
+    // =========================================================================
+    function initZodiacUI() {
+      const grid = document.getElementById('zodiacGrid');
+      const partnerSelect = document.getElementById('partnerZodiacSelect');
+      if (!grid || !partnerSelect) return;
+
+      grid.innerHTML = ZODIAC_SIGNS.map(sign => `
+        <button type="button" id="zodiacCard_${sign.id}" onclick="selectZodiacSign('${sign.id}')" class="p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center gap-1 ${
+          sign.id === state.selectedZodiacId
+            ? 'bg-gradient-to-br from-gold-500/30 to-purple-700/45 border-gold-400 text-gold-200 shadow-md'
+            : 'bg-cosmic-950/75 border-purple-500/25 text-purple-200 hover:border-gold-400/50'
+        }">
+          <span class="text-xl sm:text-2xl">${sign.symbol}</span>
+          <span class="text-xs font-bold leading-tight">${sign.name}</span>
+          <span class="text-[10px] text-purple-300/70">${sign.dates}</span>
+        </button>
+      `).join('');
+
+      partnerSelect.innerHTML = ZODIAC_SIGNS.map(s => `<option value="${s.id}">${s.symbol} ${s.name} (${s.dates})</option>`).join('');
+    }
+
+    function selectZodiacSign(id) {
+      state.selectedZodiacId = id;
+      ZODIAC_SIGNS.forEach(s => {
+        const el = document.getElementById(`zodiacCard_${s.id}`);
+        if (!el) return;
+        el.className = `p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center gap-1 ${
+          s.id === id
+            ? 'bg-gradient-to-br from-gold-500/30 to-purple-700/45 border-gold-400 text-gold-200 shadow-md'
+            : 'bg-cosmic-950/75 border-purple-500/25 text-purple-200 hover:border-gold-400/50'
+        }`;
+      });
+    }
+
+    function togglePartnerZodiac() {
+      const topic = document.getElementById('zodiacTopicSelect').value;
+      const box = document.getElementById('partnerZodiacBox');
+      if (topic.includes('Độ hợp cung')) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function submitZodiacToChat() {
+      const sign = ZODIAC_SIGNS.find(s => s.id === state.selectedZodiacId) || ZODIAC_SIGNS[0];
+      const topic = document.getElementById('zodiacTopicSelect').value;
+      const customQ = document.getElementById('zodiacCustomQuestion').value.trim();
+      let partnerSign = null;
+
+      if (topic.includes('Độ hợp cung')) {
+        const pid = document.getElementById('partnerZodiacSelect').value;
+        partnerSign = ZODIAC_SIGNS.find(s => s.id === pid) || null;
+      }
+
+      closeModal('zodiacModal');
+
+      let userText = `Nhờ chiêm tinh gia AI luận giải cho cung **${sign.symbol} ${sign.name}** (${sign.dates}) về chủ đề **${topic}**${partnerSign ? ` cùng cung **${partnerSign.symbol} ${partnerSign.name}**` : ''}.`;
+      if (customQ) userText += `\nCâu hỏi thêm của mình: *"${customQ}"*`;
+
+      processUserTurn({
+        mode: 'zodiac',
+        text: userText,
+        zodiacData: { sign, partnerSign, topic }
+      });
+    }
+
+    // =========================================================================
+    // 9. CHỨC NĂNG 4: BÓI THEO NGÀY SINH (THẦN SỐ HỌC & CAN CHI NGŨ HÀNH)
+    // =========================================================================
+    function initNumerologyUI() {
+      const daySel = document.getElementById('birthDay');
+      const monthSel = document.getElementById('birthMonth');
+      const yearSel = document.getElementById('birthYear');
+      if (!daySel || !monthSel || !yearSel) return;
+
+      daySel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${i + 1 === 15 ? 'selected' : ''}>Ngày ${i + 1}</option>`).join('');
+      monthSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i + 1 === 8 ? 'selected' : ''}>Tháng ${i + 1}</option>`).join('');
+
+      const currentYear = new Date().getFullYear();
+      let yearsHtml = '';
+      for (let y = currentYear; y >= 1940; y--) {
+        yearsHtml += `<option value="${y}" ${y === 2000 ? 'selected' : ''}>Năm ${y}</option>`;
+      }
+      yearSel.innerHTML = yearsHtml;
+      recalculateNumerologyPreview();
+    }
+
+    function reduceToLifePath(num) {
+      while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+        num = String(num).split('').reduce((acc, d) => acc + Number(d), 0);
+      }
+      return num;
+    }
+
+    function getZodiacByDate(day, month) {
+      if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return ZODIAC_SIGNS[0];
+      if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return ZODIAC_SIGNS[1];
+      if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return ZODIAC_SIGNS[2];
+      if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return ZODIAC_SIGNS[3];
+      if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return ZODIAC_SIGNS[4];
+      if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return ZODIAC_SIGNS[5];
+      if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return ZODIAC_SIGNS[6];
+      if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return ZODIAC_SIGNS[7];
+      if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return ZODIAC_SIGNS[8];
+      if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return ZODIAC_SIGNS[9];
+      if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return ZODIAC_SIGNS[10];
+      return ZODIAC_SIGNS[11];
+    }
+
+    function getCanChiAndElement(year) {
+      const cans = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+      const chis = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+      const can = cans[year % 10];
+      const chi = chis[year % 12];
+
+      const canVal = [4, 4, 5, 5, 1, 1, 2, 2, 3, 3][year % 10];
+      const chiVal = [1, 1, 2, 2, 0, 0, 1, 1, 2, 2, 0, 0][year % 12];
+      let sum = canVal + chiVal;
+      if (sum > 5) sum -= 5;
+      const elements = { 1: 'Mệnh Kim', 2: 'Mệnh Thủy', 3: 'Mệnh Hỏa', 4: 'Mệnh Thổ', 5: 'Mệnh Mộc' };
+      return { canChi: `${can} ${chi}`, element: elements[sum] || 'Ngũ Hành' };
+    }
+
+    function recalculateNumerologyPreview() {
+      const d = Number(document.getElementById('birthDay').value);
+      const m = Number(document.getElementById('birthMonth').value);
+      const y = Number(document.getElementById('birthYear').value);
+
+      const dSum = reduceToLifePath(d);
+      const mSum = reduceToLifePath(m);
+      const ySum = reduceToLifePath(String(y).split('').reduce((a, b) => a + Number(b), 0));
+      const lifePath = reduceToLifePath(dSum + mSum + ySum);
+
+      const info = LIFE_PATH_INFO[lifePath] || LIFE_PATH_INFO[7];
+      const zodiac = getZodiacByDate(d, m);
+      const { canChi, element } = getCanChiAndElement(y);
+      const dobStr = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+
+      state.calcNumerology = { d, m, y, dobStr, lifePath, info, zodiac, canChi, element };
+
+      document.getElementById('calcLifePathTitle').textContent = `Số ${lifePath} — ${info.title}`;
+      document.getElementById('calcLifePathBadge').textContent = lifePath;
+      document.getElementById('calcZodiacText').textContent = `${zodiac.symbol} ${zodiac.name}`;
+      document.getElementById('calcCanChiText').textContent = `${canChi} • ${element}`;
+    }
+
+    function submitNumerologyToChat() {
+      if (!state.calcNumerology) recalculateNumerologyPreview();
+      const nd = state.calcNumerology;
+      const fullName = document.getElementById('numFullName').value.trim();
+      const question = document.getElementById('numQuestionInput').value.trim();
+
+      closeModal('numerologyModal');
+
+      let userText = `Nhờ thầy AI luận giải Thần Số Học & Tử Vi cho ${fullName ? `**${fullName}**, ` : ''}sinh ngày **${nd.dobStr}** (Con số chủ đạo **${nd.lifePath}**, cung **${nd.zodiac.name}**, tuổi **${nd.canChi} — ${nd.element}**).`;
+      if (question) userText += `\nKhía cạnh muốn hỏi sâu hơn: *"${question}"*`;
+
+      processUserTurn({
+        mode: 'numerology',
+        text: userText,
+        numerologyData: nd
+      });
+    }
+
+    // =========================================================================
+    // 9B. CHỨC NĂNG 5: THẢY THẺ XIN SĂM 100 QUẺ (LẮC ỐNG THẺ + ÂM THANH + RƠI THẺ)
+    // =========================================================================
+    let sharedAudioCtx = null;
+    function getAudioContext() {
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    // Tạo hiệu ứng âm thanh tiếng lắc ống thẻ tre va chạm nhau bằng Web Audio API
+    function playBambooShakeSound() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Tạo 3 tiếng gõ tre liên tiếp trong 1 nhịp lắc
+        [0, 0.07, 0.15].forEach((offset, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const baseFreq = 520 + (i * 140) + Math.random() * 180;
+          osc.frequency.setValueAtTime(baseFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(190, now + offset + 0.065);
+
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.linearRampToValueAtTime(0.22, now + offset + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.07);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.075);
+        });
+      } catch (e) {}
+    }
+
+    // Tạo hiệu ứng âm thanh tiếng thẻ săm rơi ra kèm chuông linh ứng
+    function playStickDropChimeSound() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Tiếng thẻ gỗ chạm bàn + tiếng chuông ngân nhẹ
+        const freqs = [330, 880, 1320];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? 'square' : 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.05);
+          if (idx === 0) osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.05);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.18 : 0.14, now + idx * 0.05 + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.05 + (idx === 0 ? 0.15 : 0.9));
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.05);
+          osc.stop(now + idx * 0.05 + (idx === 0 ? 0.16 : 0.95));
+        });
+      } catch (e) {}
+    }
+
+    function openXinSamModal() {
+      resetXinSamCanister();
+      openModal('xinSamModal');
+    }
+
+    function resetXinSamCanister() {
+      state.shakeCount = 0;
+      state.targetShakes = Math.floor(Math.random() * 4) + 5; // Cần ấn lắc từ 5 đến 8 lần thì thẻ rơi
+      state.drawnSam = null;
+
+      document.getElementById('shakeProgressBar').style.width = '0%';
+      document.getElementById('shakeCounterBadge').textContent = '0%';
+      document.getElementById('shakeStatusText').textContent = '👆 Chạm liên tục vào ống thẻ bên dưới để lắc xin săm';
+
+      const droppedEl = document.getElementById('droppedStickContainer');
+      droppedEl.classList.add('hidden');
+      droppedEl.classList.remove('flex');
+
+      document.getElementById('xinSamResultCard').classList.add('hidden');
+      document.getElementById('submitXinSamBtn').disabled = true;
+    }
+
+    function shakeXinSamCanister(event) {
+      if (state.drawnSam) {
+        showToast('🎋 Quẻ săm đã rơi ra rồi! Hãy xem quẻ hoặc bấm "Xin lại quẻ khác".');
+        return;
+      }
+
+      playBambooShakeSound();
+      if (navigator.vibrate) navigator.vibrate(45);
+
+      const canister = document.getElementById('samCanisterBtn');
+      canister.classList.remove('animate-shake-canister');
+      void canister.offsetWidth; // Force reflow để lặp lại hiệu ứng lắc ngay lập tức
+      canister.classList.add('animate-shake-canister');
+
+      state.shakeCount += 1;
+      const pct = Math.min(100, Math.round((state.shakeCount / state.targetShakes) * 100));
+      document.getElementById('shakeProgressBar').style.width = `${pct}%`;
+      document.getElementById('shakeCounterBadge').textContent = `${pct}%`;
+
+      if (state.shakeCount < state.targetShakes) {
+        document.getElementById('shakeStatusText').textContent = `🎋 Đang lắc ống thẻ... Ấn thêm ${state.targetShakes - state.shakeCount} lần nữa!`;
+        return;
+      }
+
+      // Đủ lực lắc -> Thẻ săm rơi ra ngẫu nhiên từ 1 đến 100!
+      const randomIdx = Math.floor(Math.random() * XIN_SAM_100.length);
+      const sam = XIN_SAM_100[randomIdx];
+      state.drawnSam = sam;
+
+      playStickDropChimeSound();
+      if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+
+      const rect = canister.getBoundingClientRect();
+      spawnGoldenSparkles(event?.clientX || (rect.left + rect.width / 2), event?.clientY || (rect.top + rect.height / 2));
+
+      document.getElementById('shakeStatusText').innerHTML = `<span class="text-emerald-300 font-bold">✨ Linh ứng! Thẻ săm số ${sam.number} đã rơi ra!</span>`;
+      document.getElementById('droppedStickNumber').textContent = sam.number;
+      document.getElementById('droppedStickRankTag').textContent = sam.rank.replace(' Săm', '').toUpperCase();
+
+      const droppedEl = document.getElementById('droppedStickContainer');
+      droppedEl.classList.remove('hidden');
+      droppedEl.classList.add('flex');
+
+      // Hiện nội dung lá săm tương ứng con số
+      document.getElementById('samResultBadge').textContent = `Quẻ Săm Số ${sam.number} / 100 • ${sam.rank}`;
+      document.getElementById('samResultTitle').textContent = sam.title;
+      document.getElementById('samResultPoem').textContent = sam.poem;
+      document.getElementById('samResultMeaning').textContent = sam.meaning;
+      document.getElementById('samResultNextYear').textContent = sam.nextYear;
+
+      document.getElementById('xinSamResultCard').classList.remove('hidden');
+      document.getElementById('submitXinSamBtn').disabled = false;
+    }
+
+    function submitXinSamToChat() {
+      if (!state.drawnSam) return;
+      const sam = state.drawnSam;
+      const topic = document.getElementById('xinSamTopicSelect').value;
+      const wish = document.getElementById('xinSamWishInput').value.trim();
+
+      closeModal('xinSamModal');
+
+      let userText = `Mình vừa lắc ống thẻ xin săm cầu về **${topic}** và thảy trúng **Quẻ Săm Số ${sam.number} (${sam.rank})** — *"${sam.title}"*.\nNhờ thầy AI luận giải chi tiết thơ săm và tiên đoán vận trình năm tới giúp mình nhé!`;
+      if (wish) userText += `\nLời khấn nguyện: *"${wish}"*`;
+
+      processUserTurn({
+        mode: 'xinsam',
+        text: userText,
+        samData: { ...sam, topic, wish }
+      });
+    }
+
+    // =========================================================================
+    // 10. QUẢN LÝ LỊCH SỬ CHAT & HIỂN THỊ BONG BÓNG TIN NHẮN
+    // =========================================================================
+    function loadChatHistory() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CHAT_HISTORY);
+        if (saved) state.chatHistory = JSON.parse(saved);
+      } catch (e) {
+        state.chatHistory = [];
+      }
+
+      const wrapper = document.getElementById('messagesWrapper');
+      wrapper.innerHTML = '';
+
+      if (state.chatHistory.length === 0) {
+        const welcomeMsg = {
+          role: 'ai',
+          text: `Chào bạn, hữu duyên đón bạn đến với cổng huyền học **Astral Oracle AI** ✨\n\nBạn có thể chọn một trong **5 bộ môn** ngay trên thanh công cụ hoặc nhắn trực tiếp câu hỏi bên dưới:\n- 🃏 **Bói Bài Tarot (78 lá Rider-Waite thật):** Tự tay rút 1 hoặc 3 lá bài cổ điển.\n- ✋ **Xem Chỉ Tay Qua Ảnh:** Tải ảnh lòng bàn tay để AI phân tích đường Sinh Đạo, Trí Đạo, Tâm Đạo & Công Danh.\n- 🎋 **Thảy Thẻ Xin Săm (100 Quẻ):** Chạm lắc ống thẻ có âm thanh sống động, thẻ rơi ra số nào hiện ngay quẻ săm tiên đoán năm tới.\n- ♈ **12 Cung Hoàng Đạo:** Xem vận trình & độ hòa hợp tình duyên.\n- 🔢 **Bói Theo Ngày Sinh:** Tính Con Số Chủ Đạo, Ngũ Hành & vận trình năm tới.`,
+          timestamp: formatTime(new Date())
+        };
+        state.chatHistory.push(welcomeMsg);
+        saveChatHistory();
+      }
+      state.chatHistory.forEach((msg, idx) => renderMessageBubble(msg, false, idx));
+      scrollToBottom();
+    }
+
+    function saveChatHistory() {
+      try {
+        // Không lưu chuỗi base64 ảnh quá lớn vào localStorage để tránh vượt quota 5MB
+        const sanitized = state.chatHistory.slice(-30).map(m => {
+          if (m.image) {
+            return { ...m, image: { ...m.image, base64Data: null } };
+          }
+          return m;
+        });
+        localStorage.setItem(STORAGE_KEYS.CHAT_HISTORY, JSON.stringify(sanitized));
+      } catch (e) {
+        console.warn('Lưu lịch sử bị giới hạn dung lượng:', e);
+      }
+    }
+
+    function formatTime(date) {
+      return date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderMessageBubble(msg, animate = true, msgIndex = -1) {
+      const actualIndex = msgIndex >= 0 ? msgIndex : state.chatHistory.indexOf(msg);
+      const wrapper = document.getElementById('messagesWrapper');
+      const div = document.createElement('div');
+      const isUser = msg.role === 'user';
+
+      div.className = `flex items-start gap-2.5 sm:gap-3 ${isUser ? 'flex-row-reverse' : 'flex-row'} ${animate ? 'animate-fade-in' : ''}`;
+
+      const avatarHtml = isUser
+        ? `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-amber-500 to-gold-300 text-cosmic-950 font-bold text-xs flex items-center justify-center shrink-0 shadow-md">Bạn</div>`
+        : `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-purple-800 to-cosmic-900 border border-gold-400/60 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.25)] text-base">🔮</div>`;
+
+      // 1. Thẻ hình minh họa lá bài Tarot đã rút ngay trong khung chat
+      let extraHtml = '';
+      if (msg.cards && msg.cards.length > 0) {
+        extraHtml += `
+          <div class="grid ${msg.cards.length > 1 ? 'grid-cols-3' : 'grid-cols-1 max-w-[170px] mx-auto'} gap-2 sm:gap-3 mb-3">
+            ${msg.cards.map((c, cIdx) => `
+              <div onclick="inspectTarotCardByObj(${cIdx}, 'chat', ${actualIndex})" title="Chạm để phóng to lá bài" class="cursor-pointer group rounded-xl bg-cosmic-950/90 border border-gold-400/55 p-1.5 sm:p-2 flex flex-col items-center text-center shadow-lg hover:border-gold-300 transition-all">
+                <div class="w-full flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[9px] sm:text-[10px] font-bold text-gold-300 truncate">${c.position || 'Lá bài'}</span>
+                  <span class="text-[8px] sm:text-[9px] font-bold px-1 rounded ${c.isReversed ? 'bg-rose-500/25 text-rose-300' : 'bg-emerald-500/25 text-emerald-300'}">${c.isReversed ? 'NGƯỢC' : 'XUÔI'}</span>
+                </div>
+                <div class="w-20 h-30 sm:w-28 sm:h-42 rounded-lg overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                  ${generateTarotCardSVG(c)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // 2. Hình ảnh bàn tay (nếu có)
+      if (msg.image && msg.image.dataUrl) {
+        extraHtml += `
+          <div class="mb-2.5 rounded-xl overflow-hidden border border-gold-400/50 bg-cosmic-950/80 max-w-xs">
+            <img src="${msg.image.dataUrl}" alt="Ảnh chỉ tay" class="w-full max-h-56 object-cover" />
+            <div class="px-2.5 py-1.5 text-[11px] text-gold-300 bg-cosmic-900/90 flex items-center justify-between">
+              <span>✋ ${msg.image.handSide || 'Ảnh bàn tay'}</span>
+              <span>${msg.image.gender || ''}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. Thẻ Cung Hoàng Đạo (nếu có)
+      if (msg.zodiacData) {
+        const { sign, partnerSign } = msg.zodiacData;
+        extraHtml += `
+          <div class="mb-2.5 rounded-xl bg-cosmic-950/85 border border-gold-400/45 p-2.5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-purple-900/70 border border-gold-400/40 flex items-center justify-center text-2xl shrink-0">${sign.symbol}</div>
+            <div class="text-xs min-w-0">
+              <div class="font-bold text-gold-300">${sign.name} (${sign.dates})</div>
+              <div class="text-purple-200/80">Nguyên tố: ${sign.element} ${partnerSign ? `• Hợp cung: ${partnerSign.symbol} ${partnerSign.name}` : ''}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. Thẻ Thần Số Học Ngày Sinh (nếu có)
+      if (msg.numerologyData) {
+        const nd = msg.numerologyData;
+        extraHtml += `
+          <div class="mb-2.5 rounded-xl bg-cosmic-950/85 border border-gold-400/45 p-2.5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-amber-600 text-cosmic-950 font-mystic font-bold text-xl flex items-center justify-center shrink-0">${nd.lifePath}</div>
+            <div class="text-xs min-w-0">
+              <div class="font-bold text-gold-300">Số Chủ Đạo ${nd.lifePath} • ${nd.dobStr}</div>
+              <div class="text-purple-200/85 truncate">${nd.zodiac.symbol} ${nd.zodiac.name} • ${nd.canChi} (${nd.element})</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. Thẻ Quẻ Xin Săm 100 Quẻ (nếu có)
+      if (msg.samData) {
+        const sd = msg.samData;
+        extraHtml += `
+          <div class="mb-2.5 rounded-xl bg-gradient-to-r from-red-950/90 to-amber-950/70 border border-gold-400/60 p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-gold-300">🎋 Quẻ Săm Số ${sd.number} • ${sd.rank}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-800/80 text-amber-200 border border-gold-400/30">${sd.topic}</span>
+            </div>
+            <div class="text-xs font-semibold text-white">${sd.title}</div>
+            <div class="text-[11px] italic text-amber-200/90 whitespace-pre-line border-l-2 border-gold-400 pl-2">${sd.poem}</div>
+          </div>
+        `;
+      }
+
+      const contentHtml = isUser
+        ? `<div class="whitespace-pre-wrap text-sm leading-relaxed">${escapeHtml(msg.text)}</div>`
+        : `<div class="markdown-body text-sm text-purple-50">${marked.parse(msg.text)}</div>`;
+
+      const bubbleClass = isUser
+        ? 'bg-gradient-to-br from-purple-700/85 to-indigo-900/90 border border-purple-400/35 text-white rounded-2xl rounded-tr-sm'
+        : 'glass-card-msg text-purple-50 rounded-2xl rounded-tl-sm';
+
+      div.innerHTML = `
+        ${avatarHtml}
+        <div class="max-w-[86%] sm:max-w-[78%] ${bubbleClass} px-3.5 sm:px-4 py-3">
+          ${extraHtml}
+          ${contentHtml}
+          <div class="text-[10px] mt-1.5 ${isUser ? 'text-purple-200/60 text-right' : 'text-gold-300/50'}">${msg.timestamp || ''}</div>
+        </div>
+      `;
+
+      wrapper.appendChild(div);
+    }
+
+    function showTypingIndicator() {
+      const wrapper = document.getElementById('messagesWrapper');
+      const div = document.createElement('div');
+      div.id = 'typingIndicator';
+      div.className = 'flex items-start gap-2.5 sm:gap-3';
+      div.innerHTML = `
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-purple-800 to-cosmic-900 border border-gold-400/60 flex items-center justify-center shrink-0 text-base">🔮</div>
+        <div class="glass-card-msg rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-400 typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-gold-400 typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-gold-400 typing-dot"></span>
+          <span class="text-xs text-purple-300/80 ml-1.5">AI đang luận giải thông điệp...</span>
+        </div>
+      `;
+      wrapper.appendChild(div);
+      scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typingIndicator');
+      if (el) el.remove();
+    }
+
+    function scrollToBottom() {
+      const container = document.getElementById('chatContainer');
+      requestAnimationFrame(() => { container.scrollTop = container.scrollHeight; });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function openClearModal() { openModal('clearModal'); }
+    function confirmClearChat() {
+      state.chatHistory = [];
+      localStorage.removeItem(STORAGE_KEYS.CHAT_HISTORY);
+      closeModal('clearModal');
+      loadChatHistory();
+      showToast('🕯️ Đã làm mới cuộc trò chuyện');
+    }
+
+    // =========================================================================
+    // 11. GỬI TIN NHẮN & GỌI GOOGLE GEMINI MULTIMODAL API
+    // =========================================================================
+    function useQuickPrompt(text) {
+      const input = document.getElementById('userInput');
+      input.value = text;
+      autoResizeTextarea(input);
+      input.focus();
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+    }
+
+    function handleTextareaKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSendMessage(e);
+      }
+    }
+
+    function handleSendMessage(e) {
+      e.preventDefault();
+      if (state.isGenerating) return;
+
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+
+      // Nếu người dùng đính kèm ảnh nhanh mà chưa gõ chữ
+      if (!text && state.pendingImage) {
+        const imgPayload = { ...state.pendingImage };
+        clearInlineImage();
+        processUserTurn({
+          mode: 'palmistry',
+          text: 'Nhờ AI xem giúp mình bức ảnh chỉ tay này với ạ!',
+          image: imgPayload
+        });
+        return;
+      }
+
+      if (!text) return;
+      input.value = '';
+      autoResizeTextarea(input);
+
+      if (state.pendingImage) {
+        const imgPayload = { ...state.pendingImage };
+        clearInlineImage();
+        processUserTurn({ mode: 'palmistry', text, image: imgPayload });
+      } else {
+        processUserTurn({ mode: state.activeMode, text });
+      }
+    }
+
+    async function processUserTurn(turnPayload) {
+      if (state.isGenerating) return;
+      state.isGenerating = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      const userMsg = {
+        role: 'user',
+        mode: turnPayload.mode || state.activeMode,
+        text: turnPayload.text,
+        cards: turnPayload.cards || null,
+        image: turnPayload.image || null,
+        zodiacData: turnPayload.zodiacData || null,
+        numerologyData: turnPayload.numerologyData || null,
+        samData: turnPayload.samData || null,
+        timestamp: formatTime(new Date())
+      };
+
+      state.chatHistory.push(userMsg);
+      saveChatHistory();
+      renderMessageBubble(userMsg, true, state.chatHistory.length - 1);
+      scrollToBottom();
+      showTypingIndicator();
+
+      try {
+        let aiResponseText = '';
+        if (state.apiKey && state.apiKey.trim().length > 10) {
+          aiResponseText = await callGeminiMultimodalApi();
+        } else {
+          await new Promise(r => setTimeout(r, 1150));
+          aiResponseText = generateSmartDemoReply(userMsg);
+        }
+
+        removeTypingIndicator();
+        const aiMsg = {
+          role: 'ai',
+          text: aiResponseText,
+          timestamp: formatTime(new Date())
+        };
+        state.chatHistory.push(aiMsg);
+        saveChatHistory();
+        renderMessageBubble(aiMsg, true, state.chatHistory.length - 1);
+        scrollToBottom();
+
+      } catch (error) {
+        removeTypingIndicator();
+        const errMsg = {
+          role: 'ai',
+          text: `⚠️ **Kết nối Gemini API gặp lỗi:** ${error.message}\n\n*Gợi ý:* Hãy kiểm tra lại **Gemini API Key** ở góc trên bên phải hoặc chuyển sang **Chế độ Dùng thử (Demo)** để tiếp tục trải nghiệm nhé.`,
+          timestamp: formatTime(new Date())
+        };
+        state.chatHistory.push(errMsg);
+        saveChatHistory();
+        renderMessageBubble(errMsg, true, state.chatHistory.length - 1);
+        scrollToBottom();
+      } finally {
+        state.isGenerating = false;
+        document.getElementById('sendBtn').disabled = false;
+      }
+    }
+
+    async function callGeminiMultimodalApi() {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+
+      // Lấy 10 lượt hội thoại gần nhất
+      const recentMessages = state.chatHistory.slice(-10);
+      const contents = recentMessages.map(m => {
+        const parts = [];
+        let fullText = m.text;
+
+        if (m.cards && m.cards.length > 0) {
+          const cardSummary = m.cards.map(c => {
+            const st = c.isReversed ? `Ngược (Reversed) - Nghĩa gốc: ${c.reversedMeaning}` : `Xuôi (Upright) - Nghĩa gốc: ${c.uprightMeaning}`;
+            return `- [${c.position}] **${c.nameVi} (${c.nameEn})** [${c.arcana}] — ${st}`;
+          }).join('\n');
+          fullText += `\n\n[DỮ LIỆU BÀI TAROT]:\n${cardSummary}`;
+        }
+
+        if (m.zodiacData) {
+          const { sign, partnerSign, topic } = m.zodiacData;
+          fullText += `\n\n[DỮ LIỆU CHIÊM TINH]: Cung chính ${sign.name} (${sign.en}, ${sign.dates}, nguyên tố ${sign.element}, tính cách: ${sign.trait}). Chủ đề: ${topic}.${partnerSign ? ` Cung đối phương: ${partnerSign.name} (${partnerSign.element}).` : ''}`;
+        }
+
+        if (m.numerologyData) {
+          const nd = m.numerologyData;
+          fullText += `\n\n[DỮ LIỆU THẦN SỐ HỌC & TỬ VI]: Ngày sinh ${nd.dobStr}, Con số chủ đạo ${nd.lifePath} (${nd.info.title} - ${nd.info.desc}), Cung Hoàng Đạo ${nd.zodiac.name}, Tuổi ${nd.canChi} (${nd.element}).`;
+        }
+
+        if (m.samData) {
+          const sd = m.samData;
+          fullText += `\n\n[DỮ LIỆU QUẺ XIN SĂM SỐ ${sd.number}/100]: Hạng quẻ: ${sd.rank} | Tiêu đề: ${sd.title} | Chủ đề cầu xin: ${sd.topic} | Thơ săm:\n${sd.poem}\nÝ nghĩa gốc: ${sd.meaning} | Tiên đoán năm tới: ${sd.nextYear}`;
+        }
+
+        parts.push({ text: fullText });
+
+        // Đính kèm dữ liệu ảnh bàn tay (inline_data) cho Gemini Vision
+        if (m.image && m.image.base64Data) {
+          parts.push({
+            inline_data: {
+              mime_type: m.image.mimeType || 'image/jpeg',
+              data: m.image.base64Data
+            }
+          });
+        }
+
+        return {
+          role: m.role === 'user' ? 'user' : 'model',
+          parts
+        };
+      });
+
+      const payload = {
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents,
+        generationConfig: {
+          temperature: 0.85,
+          topP: 0.95,
+          maxOutputTokens: 1800
+        }
+      };
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error?.message || `HTTP ${response.status}`);
+      }
+
+      const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!replyText) throw new Error('Không nhận được nội dung phản hồi từ Gemini.');
+      return replyText;
+    }
+
+    // =========================================================================
+    // 12. CHẾ ĐỘ DEMO THÔNG MINH CHO CẢ 4 BỘ MÔN
+    // =========================================================================
+    function generateSmartDemoReply(userMsg) {
+      const footerNote = `\n\n---\n*💡 Bạn đang dùng **Chế độ Demo**. Nhấn **"API Key"** ở góc trên để gắn Gemini API Key miễn phí giúp AI phân tích hình ảnh thật và luận giải cá nhân hóa sâu sắc hơn.*`;
+
+      // 1. Demo Xem Chỉ Tay Qua Ảnh
+      if (userMsg.image) {
+        const hand = userMsg.image.handSide || 'Tay Trái';
+        const gender = userMsg.image.gender || 'Nam';
+        return `Cảm ơn bạn đã gửi ảnh **${hand}** (${gender}). Dựa trên cấu trúc bàn tay và các đường chỉ đạo, mình xin chia sẻ tổng quan nhân tướng học như sau:\n\n### ✋ Phân Tích Các Đường Chỉ Tay Chính\n- **Đường Sinh Đạo (Life Line):** Đường nét chạy cong ôm lấy gò Kim Tinh cho thấy bạn có nền tảng sinh lực bền bỉ, khả năng phục hồi tốt sau áp lực. Khoảng trung vận có dấu hiệu mở rộng, báo hiệu sự thay đổi tích cực về môi trường sống hoặc công việc.\n- **Đường Trí Đạo (Head Line):** Độ dài vừa phải và hơi hướng nhẹ xuống gò Thái Âm cho thấy sự cân bằng giữa **tư duy logic** và **trực giác sáng tạo**. Bạn là người suy nghĩ thấu đáo trước khi ra quyết định.\n- **Đường Tâm Đạo (Heart Line):** Hướng về phía ngón trỏ và ngón giữa biểu thị mẫu người chân thành, coi trọng sự thủy chung và thấu hiểu trong tình yêu.\n- **Đường Sự Nghiệp (Fate Line):** Cho thấy thành tựu của bạn đến từ sự nỗ lực tự thân; càng về sau vận trình tài lộc càng vững vàng.\n\n> **Lời khuyên cải vận:** Giữ tinh thần thư thái và tin vào trực giác của bản thân, giai đoạn sắp tới là thời điểm thuận lợi để bạn triển khai các kế hoạch đã ấp ủ.` + footerNote;
+      }
+
+      // 2. Demo Bói Bài Tarot
+      if (userMsg.cards && userMsg.cards.length > 0) {
+        let reply = `Năng lượng từ các lá bài Tarot bạn vừa rút mang đến những thông điệp rất rõ ràng:\n\n`;
+        userMsg.cards.forEach(c => {
+          const meaning = c.isReversed ? c.reversedMeaning : c.uprightMeaning;
+          reply += `### ${c.symbol} ${c.position}: **${c.nameVi}** (*${c.nameEn}*) — ${c.isReversed ? 'Ngược' : 'Xuôi'}\n`;
+          reply += `- **Thông điệp:** ${meaning}.\n`;
+          reply += `- **Gợi ý:** ${c.isReversed ? 'Nên chậm lại quan sát nội tâm và tháo gỡ sự do dự trước khi bước tiếp.' : 'Năng lượng thuận chiều ủng hộ bạn chủ động nắm bắt cơ hội.'}\n\n`;
+        });
+        return reply + footerNote;
+      }
+
+      // 3. Demo 12 Cung Hoàng Đạo
+      if (userMsg.zodiacData) {
+        const { sign, partnerSign, topic } = userMsg.zodiacData;
+        let reply = `### ${sign.symbol} Luận Giải Chiêm Tinh: **${sign.name}** (*${sign.en}*)\n`;
+        reply += `- **Bản chất nguyên tố (${sign.element}):** ${sign.trait}.\n`;
+        reply += `- **Vận trình (${topic}):** Năng lượng các hành tinh đang khuyến khích **${sign.name}** phát huy thế mạnh tự nhiên của mình. Trong giao tiếp và công việc, sự chân thành kết hợp với sự điềm tĩnh sẽ mang lại quý nhân phù trợ.\n`;
+        if (partnerSign) {
+          reply += `- **Độ hòa hợp với ${partnerSign.symbol} ${partnerSign.name} (${partnerSign.element}):** Hai bạn có sức hút tự nhiên rất đặc biệt. Để mối quan hệ bền lâu, cả hai chỉ cần học cách lắng nghe nhịp điệu cảm xúc của nhau nhiều hơn.\n`;
+        }
+        return reply + footerNote;
+      }
+
+      // 4. Demo Thần Số Học & Ngày Sinh
+      if (userMsg.numerologyData) {
+        const nd = userMsg.numerologyData;
+        return `### 🔢 Hồ Sơ Thần Số Học & Bản Mệnh (${nd.dobStr})\n- **Con Số Chủ Đạo ${nd.lifePath} — ${nd.info.title}:** ${nd.info.desc}\n- **Sự kết hợp với ${nd.zodiac.symbol} ${nd.zodiac.name}:** Tạo nên nét tính cách vừa có chiều sâu nội tâm, vừa có khả năng thích nghi linh hoạt trước thử thách.\n- **Ngũ Hành Bản Mệnh (${nd.canChi} • ${nd.element}):** Trong năm tới, bạn nên tập trung củng cố chuyên môn, mở rộng các mối quan hệ thiện lành và giữ sự cân bằng giữa công việc với nghỉ ngơi.` + footerNote;
+      }
+
+      // 5. Demo Thảy Thẻ Xin Săm 100 Quẻ
+      if (userMsg.samData) {
+        const sd = userMsg.samData;
+        return `### 🎋 Luận Giải Quẻ Săm Số ${sd.number} — **${sd.rank}**\n> *${sd.poem.replace(/\n/g, ' / ')}*\n\n- **Thông điệp tổng quan (${sd.title}):** ${sd.meaning}\n- **Tiên đoán vận trình năm tới (${sd.topic}):** ${sd.nextYear}\n- **Lời khuyên hành động:** Giữ tâm thế chủ động, làm nhiều việc thiện lành và nắm bắt thời cơ ngay khi dấu hiệu thuận lợi xuất hiện vào nửa đầu năm tới.` + footerNote;
+      }
+
+      // 6. Trò chuyện tự do
+      return `Mình đã nhận được câu hỏi của bạn! Để nhận được luận giải trực quan và chính xác nhất, bạn có thể chọn một trong **5 công cụ** ngay thanh công cụ phía trên:\n- 🃏 **Bói Bài Tarot** (bộ bài Rider-Waite thật 78 lá)\n- ✋ **Xem Chỉ Tay** (gửi ảnh lòng bàn tay)\n- 🎋 **Thảy Thẻ Xin Săm** (lắc ống thẻ 100 quẻ tiên đoán năm tới)\n- ♈ **12 Cung Hoàng Đạo** (xem vận trình & hợp cung)\n- 🔢 **Bói Theo Ngày Sinh** (tính Con số chủ đạo & Ngũ hành)` + footerNote;
+    }
+
+    // =========================================================================
+    // 13. KHỞI CHẠY ỨNG DỤNG KHI TẢI TRANG
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    // Tạo Icon & Web App Manifest động để Android nhận diện là ứng dụng cài đặt chuẩn
+    function setupAndroidPwaManifest() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Nền tím vũ trụ bo tròn
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#1e1042');
+        grad.addColorStop(0.5, '#0d091e');
+        grad.addColorStop(1, '#3b1d5e');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Vòng tròn hào quang vàng đồng
+        ctx.strokeStyle = '#f5d061';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(256, 256, 205, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Biểu tượng quả cầu pha lê ở giữa
+        ctx.font = '230px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🔮', 256, 268);
+
+        const iconDataUrl = canvas.toDataURL('image/png');
+
+        // Gắn thẻ apple-touch-icon & icon chuẩn
+        const linkIcon = document.createElement('link');
+        linkIcon.rel = 'icon';
+        linkIcon.type = 'image/png';
+        linkIcon.href = iconDataUrl;
+        document.head.appendChild(linkIcon);
+
+        const manifestObj = {
+          name: 'Astral Oracle AI - Bói Tarot, Chỉ Tay & Xin Săm',
+          short_name: 'Astral Oracle',
+          description: 'Ứng dụng huyền học AI: Bói bài Tarot 78 lá thật, Xem chỉ tay qua camera, Thảy thẻ xin săm 100 quẻ, 12 Cung Hoàng Đạo và Thần Số Học.',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#06040e',
+          theme_color: '#0d091e',
+          icons: [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+
+        // Đăng ký Service Worker nội tuyến khi chạy qua HTTPS/localhost để bật nút "Cài đặt ứng dụng" trên Chrome Android
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          const swCode = `
+            self.addEventListener('install', (e) => self.skipWaiting());
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA setup:', err);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const box = document.getElementById('nativePromptAvailableBox');
+      if (box) box.classList.remove('hidden');
+      showToast('📲 Ứng dụng sẵn sàng cài đặt lên màn hình chính Android!');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installAndroidBtn');
+      if (btn) btn.classList.add('hidden');
+      closeModal('androidInstallModal');
+      showToast('✅ Đã cài đặt Astral Oracle AI thành công!');
+    });
+
+    function triggerAndroidInstall() {
+      if (deferredInstallPrompt) {
+        executeNativeInstallPrompt();
+      } else {
+        openModal('androidInstallModal');
+      }
+    }
+
+    async function executeNativeInstallPrompt() {
+      if (!deferredInstallPrompt) {
+        openModal('androidInstallModal');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        closeModal('androidInstallModal');
+      }
+    }
+
+    function shareWebApp() {
+      const url = window.location.href;
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        if (navigator.share) {
+          navigator.share({
+            title: 'Astral Oracle AI - Bói Tarot, Chỉ Tay & Xin Săm',
+            text: 'Khám phá bói bài Tarot 78 lá thật, xem chỉ tay qua camera và thảy thẻ xin săm 100 quẻ cùng AI!',
+            url
+          }).catch(() => {});
+          return;
+        }
+      }
+      document.getElementById('currentShareUrlInput').value = url;
+      openModal('shareHostModal');
+    }
+
+    function copyCurrentShareUrl() {
+      const input = document.getElementById('currentShareUrlInput');
+      if (!input) return;
+      input.select();
+      input.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('📋 Đã sao chép đường dẫn trang web!');
+    }
+
+    // Hỗ trợ lắc vật lý điện thoại Android (DeviceMotion) để lắc ống thẻ Xin Săm!
+    let lastShakeTime = 0;
+    window.addEventListener('devicemotion', (event) => {
+      const xinSamModal = document.getElementById('xinSamModal');
+      if (!xinSamModal || xinSamModal.classList.contains('hidden')) return;
+      const acc = event.accelerationIncludingGravity;
+      if (!acc) return;
+      const totalForce = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+      const now = Date.now();
+      if (totalForce > 28 && now - lastShakeTime > 420) {
+        lastShakeTime = now;
+        shakeXinSamCanister(null);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupAndroidPwaManifest();
+      createStarfield();
+      updateApiStatusUI();
+      initZodiacUI();
+      initNumerologyUI();
+      switchMode('tarot', false);
+      loadChatHistory();
+
+      // Hỗ trợ kéo thả ảnh trực tiếp vào khung xem chỉ tay
+      const dropZone = document.getElementById('palmDropZone');
+      if (dropZone) {
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropZone.classList.add('border-gold-400', 'bg-cosmic-800/80');
+        });
+        dropZone.addEventListener('dragleave', () => {
+          dropZone.classList.remove('border-gold-400', 'bg-cosmic-800/80');
+        });
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('border-gold-400', 'bg-cosmic-800/80');
+          const file = e.dataTransfer?.files?.[0];
+          if (file && file.type.startsWith('image/')) {
+            handlePalmModalFile({ target: { files: [file] } });
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
